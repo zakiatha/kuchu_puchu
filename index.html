@@ -1,0 +1,2761 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Selamat Ulang Tahun ke-23, My Kuchu Puchu</title>
+
+    <!-- Google Fonts: Inter (Utama), Cormorant Garamond (Puisi/Judul), Dancing Script (Aksen Tulisan Tangan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tone.js untuk Melodi Kotak Musik Ulang Tahun Bawaan (Tanpa URL Audio Eksternal) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        blush: {
+                            50: '#FFF8FA',
+                            100: '#FFF0F5',
+                            200: '#FCE1EC',
+                            300: '#F9C6DA',
+                            400: '#F49EC0',
+                            500: '#E873A2',
+                            600: '#D15085',
+                            700: '#AD3869',
+                            800: '#852850',
+                            900: '#5C1B38',
+                        },
+                        cream: {
+                            50: '#FFFCFA',
+                            100: '#FFF7F2',
+                            200: '#FBECE4',
+                        },
+                    },
+                    boxShadow: {
+                        polaroid: '0 18px 40px -14px rgba(173, 56, 105, 0.18), 0 4px 12px -4px rgba(232, 115, 162, 0.12)',
+                        soft: '0 12px 30px -10px rgba(209, 80, 133, 0.15)',
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        /* =========================================================
+           PENGATURAN DASAR & KEAMANAN LAYAR HP (NO HORIZONTAL SCROLL)
+        ========================================================== */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #FFF8FA;
+            color: #5C1B38;
+        }
+
+        /* Skala lebih ringkas khusus layar HP (< 640px) agar proporsional */
+        @media (max-width: 639px) {
+            html {
+                font-size: 13.5px;
+            }
+        }
+
+        body {
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(252, 225, 236, 0.65) 0%, rgba(255, 248, 250, 0) 42%),
+                radial-gradient(circle at 88% 35%, rgba(249, 198, 218, 0.45) 0%, rgba(255, 248, 250, 0) 45%),
+                radial-gradient(circle at 20% 75%, rgba(252, 225, 236, 0.55) 0%, rgba(255, 248, 250, 0) 48%),
+                linear-gradient(180deg, #FFF8FA 0%, #FFF2F7 50%, #FFF8FA 100%);
+            background-attachment: scroll;
+        }
+
+        body.start-locked {
+            overflow: hidden;
+            height: 100svh;
+        }
+
+        /* Mencegah auto-zoom di Safari iOS saat mengetik di input modal */
+        input, textarea, select {
+            font-size: 16px;
+        }
+
+        /* =========================================================
+           ANIMASI HALUS & SCROLLYTELLING
+        ========================================================== */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-float-slow {
+            animation: floatSlow 3.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(232, 115, 162, 0.45); }
+            50% { box-shadow: 0 0 0 14px rgba(232, 115, 162, 0); }
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+
+        @keyframes flameFlicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); opacity: 0.96; }
+            50% { transform: scale(1.08, 0.94) rotate(2deg); opacity: 1; }
+        }
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flameFlicker 1.2s ease-in-out infinite;
+        }
+        .candle-flame.is-blown {
+            opacity: 0 !important;
+            transform: scale(0.1) translateY(-10px);
+            animation: none;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        /* Animasi muncul saat di-scroll */
+        .story-reveal,
+        .reveal-left,
+        .reveal-right {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        @media (min-width: 768px) {
+            .reveal-left { transform: translateX(-28px); }
+            .reveal-right { transform: translateX(28px); }
+        }
+        .story-reveal.is-visible,
+        .reveal-left.is-visible,
+        .reveal-right.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Mode Hadiah menyembunyikan seluruh elemen bantu edit */
+        body.gift-mode .edit-only-ui {
+            display: none !important;
+        }
+        body.gift-mode .photo-slot {
+            cursor: default !important;
+        }
+
+        /* =========================================================
+           GAYA TUMPUKAN KARTU UCAPAN & FOTO (SWIPEABLE CARD STACK)
+        ========================================================== */
+        #wishCardDeck {
+            position: relative;
+            touch-action: pan-y;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .wish-card,
+        .floral-card.wish-card {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            will-change: transform, opacity;
+            transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.3s ease;
+        }
+        .wish-card.is-dragging,
+        .floral-card.wish-card.is-dragging {
+            transition: none !important;
+            cursor: grabbing;
+        }
+        .wish-card[data-stack-pos="0"] {
+            z-index: 30;
+            transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+            opacity: 1;
+            cursor: grab;
+        }
+        .wish-card[data-stack-pos="1"] {
+            z-index: 20;
+            transform: translate3d(0, 10px, 0) scale(0.95) rotate(-1.5deg);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+        .wish-card[data-stack-pos="2"] {
+            z-index: 10;
+            transform: translate3d(0, 20px, 0) scale(0.9) rotate(1.5deg);
+            opacity: 0.68;
+            pointer-events: none;
+        }
+        .wish-card[data-stack-pos="hidden"] {
+            z-index: 1;
+            transform: translate3d(0, 26px, 0) scale(0.86);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           ESTETIKA KARTU FLORAL MINIMALIS & LATAR BELAKANG TEKS
+        ========================================================== */
+        .floral-card:not(.wish-card) {
+            position: relative;
+        }
+        .floral-card {
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 92% 8%, rgba(252, 225, 236, 0.72) 0%, rgba(252, 225, 236, 0) 48%),
+                radial-gradient(circle at 8% 92%, rgba(249, 198, 218, 0.42) 0%, rgba(249, 198, 218, 0) 46%),
+                linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 248, 251, 0.94) 55%, rgba(255, 240, 246, 0.92) 100%);
+            box-shadow:
+                0 18px 42px -16px rgba(209, 80, 133, 0.16),
+                0 4px 14px -4px rgba(232, 115, 162, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .floral-quote {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 96% 15%, rgba(249, 198, 218, 0.45) 0%, rgba(249, 198, 218, 0) 52%),
+                linear-gradient(135deg, rgba(255, 245, 249, 0.96) 0%, rgba(255, 252, 250, 0.96) 55%, rgba(252, 232, 241, 0.85) 100%);
+            box-shadow:
+                0 10px 28px -12px rgba(209, 80, 133, 0.14),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .floral-polaroid {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 100% 100%, rgba(252, 225, 236, 0.55) 0%, rgba(252, 225, 236, 0) 42%),
+                linear-gradient(180deg, #FFFFFF 0%, #FFFBFD 75%, #FFF4F8 100%);
+        }
+
+        .floral-letter {
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(252, 225, 236, 0.65) 0%, rgba(252, 225, 236, 0) 42%),
+                radial-gradient(circle at 90% 90%, rgba(249, 198, 218, 0.5) 0%, rgba(249, 198, 218, 0) 45%),
+                radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 248, 251, 0.88) 100%);
+            box-shadow:
+                0 22px 50px -15px rgba(173, 56, 105, 0.16),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+        }
+
+        .floral-card > :not(.floral-bg-ornament),
+        .floral-quote > :not(.floral-bg-ornament),
+        .floral-polaroid > :not(.floral-bg-ornament),
+        .floral-letter > :not(.floral-bg-ornament) {
+            position: relative;
+            z-index: 1;
+        }
+
+        .floral-bg-ornament {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            user-select: none;
+            overflow: hidden;
+        }
+
+        .floral-heading-glow {
+            background: radial-gradient(ellipse at center, rgba(252, 225, 236, 0.65) 0%, rgba(255, 248, 250, 0) 70%);
+        }
+
+        /* Lapisan kertas garis tipis pada kartu surat */
+        .letter-paper-lines {
+            background-image: repeating-linear-gradient(
+                transparent,
+                transparent 31px,
+                rgba(244, 158, 192, 0.16) 32px
+            );
+        }
+
+        /* =========================================================
+           ANIMASI BUNGA TUMBUH SAAT START (BIJI -> SIRAM -> TUMBUH -> MEKAR)
+        ========================================================== */
+        @keyframes bloomSeedFall {
+            0% { opacity: 0; transform: translate3d(0, -235px, 0) rotate(-18deg) scale(0.85); }
+            15% { opacity: 1; }
+            64% { opacity: 1; transform: translate3d(0, -2px, 0) rotate(8deg) scale(1.04, 0.92); }
+            76% { opacity: 1; transform: translate3d(0, -13px, 0) rotate(-4deg) scale(0.96, 1.05); }
+            88% { opacity: 1; transform: translate3d(0, 3px, 0) rotate(2deg) scale(0.9); }
+            100% { opacity: 0; transform: translate3d(0, 10px, 0) rotate(0deg) scale(0.55); }
+        }
+        @keyframes soilPuff {
+            0%, 100% { opacity: 0; transform: scale(0.3) translateY(0); }
+            45% { opacity: 0.85; transform: scale(1.1) translateY(-10px); }
+        }
+        @keyframes wateringCanSequence {
+            0% { opacity: 0; transform: translate3d(82px, -26px, 0) rotate(8deg); }
+            16% { opacity: 1; transform: translate3d(8px, -4px, 0) rotate(-6deg); }
+            28% { opacity: 1; transform: translate3d(0, 0, 0) rotate(-28deg); }
+            78% { opacity: 1; transform: translate3d(0, 2px, 0) rotate(-30deg); }
+            89% { opacity: 1; transform: translate3d(14px, -6px, 0) rotate(-8deg); }
+            100% { opacity: 0; transform: translate3d(84px, -26px, 0) rotate(10deg); }
+        }
+        @keyframes waterDropFall {
+            0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+            18% { opacity: 0.95; transform: translate3d(-4px, 14px, 0) scale(1); }
+            85% { opacity: 0.9; transform: translate3d(-14px, 74px, 0) scale(0.95); }
+            100% { opacity: 0; transform: translate3d(-16px, 84px, 0) scale(0.45); }
+        }
+        @keyframes waterRipple {
+            0% { opacity: 0; transform: scale(0.25); }
+            35% { opacity: 0.85; }
+            100% { opacity: 0; transform: scale(1.45); }
+        }
+        @keyframes stemGrowUp {
+            0% { stroke-dashoffset: 100; opacity: 0.4; }
+            12% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+        @keyframes leafUnfurlLeft {
+            0% { opacity: 0; transform: scale(0.05) rotate(32deg); }
+            65% { opacity: 1; transform: scale(1.06) rotate(-4deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        @keyframes leafUnfurlRight {
+            0% { opacity: 0; transform: scale(0.05) rotate(-32deg); }
+            65% { opacity: 1; transform: scale(1.06) rotate(4deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        @keyframes budPopOpen {
+            0% { opacity: 0; transform: scale(0.1) translateY(8px); }
+            45% { opacity: 1; transform: scale(1.08) translateY(0); }
+            75% { opacity: 1; transform: scale(1.15) translateY(-2px); }
+            100% { opacity: 0; transform: scale(0.5) translateY(2px); }
+        }
+        @keyframes petalBloomScale {
+            0% { opacity: 0; transform: scale(0.08); }
+            68% { opacity: 1; transform: scale(1.06); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        @keyframes haloReveal {
+            0% { opacity: 0; transform: scale(0.35); }
+            100% { opacity: 0.9; transform: scale(1); }
+        }
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0; transform: scale(0.2) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+        }
+        @keyframes gentleBloomSway {
+            0%, 100% { transform: rotate(-1.6deg); }
+            50% { transform: rotate(1.8deg); }
+        }
+
+        #bloomStage .bloom-seed,
+        #bloomStage .soil-puff,
+        #bloomStage .watering-can-anim,
+        #bloomStage .water-drop,
+        #bloomStage .water-ripple,
+        #bloomStage .bloom-leaf,
+        #bloomStage .bloom-bud,
+        #bloomStage .bloom-halo,
+        #bloomStage .petal-layer,
+        #bloomStage .bloom-center,
+        #bloomStage .bloom-sparkle {
+            opacity: 0;
+        }
+        #bloomStage .stem-path {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            opacity: 0;
+        }
+
+        #bloomStage.is-playing .bloom-seed { animation: bloomSeedFall 3.0s cubic-bezier(0.28, 0.04, 0.22, 1) 0.5s forwards; }
+        #bloomStage.is-playing .soil-puff-1 { animation: soilPuff 1.0s ease-out 2.45s forwards; }
+        #bloomStage.is-playing .soil-puff-2 { animation: soilPuff 1.0s ease-out 2.58s forwards; }
+        #bloomStage.is-playing .watering-can-anim { animation: wateringCanSequence 5.4s cubic-bezier(0.25, 0.85, 0.35, 1) 3.5s forwards; }
+        #bloomStage.is-playing .water-drop {
+            animation-name: waterDropFall;
+            animation-duration: 1.05s;
+            animation-timing-function: ease-in;
+            animation-iteration-count: 4;
+            animation-fill-mode: forwards;
+        }
+        #bloomStage.is-playing .wd-1 { animation-delay: 4.3s; }
+        #bloomStage.is-playing .wd-2 { animation-delay: 4.52s; }
+        #bloomStage.is-playing .wd-3 { animation-delay: 4.74s; }
+        #bloomStage.is-playing .wd-4 { animation-delay: 4.96s; }
+        #bloomStage.is-playing .wd-5 { animation-delay: 5.18s; }
+        #bloomStage.is-playing .wd-6 { animation-delay: 5.4s; }
+        #bloomStage.is-playing .water-ripple-1 { animation: waterRipple 1.15s ease-out 4.95s 4 forwards; }
+        #bloomStage.is-playing .water-ripple-2 { animation: waterRipple 1.15s ease-out 5.5s 4 forwards; }
+        #bloomStage.is-playing .stem-path { animation: stemGrowUp 4.1s cubic-bezier(0.25, 0.72, 0.22, 1) 8.8s forwards; }
+        #bloomStage.is-playing .leaf-1 { animation: leafUnfurlLeft 1.35s cubic-bezier(0.22, 1, 0.36, 1) 10.1s forwards; }
+        #bloomStage.is-playing .leaf-2 { animation: leafUnfurlRight 1.35s cubic-bezier(0.22, 1, 0.36, 1) 10.9s forwards; }
+        #bloomStage.is-playing .leaf-3 { animation: leafUnfurlLeft 1.3s cubic-bezier(0.22, 1, 0.36, 1) 11.7s forwards; }
+        #bloomStage.is-playing .leaf-4 { animation: leafUnfurlRight 1.3s cubic-bezier(0.22, 1, 0.36, 1) 12.4s forwards; }
+        #bloomStage.is-playing .bloom-bud { animation: budPopOpen 1.6s ease-out 13.0s forwards; }
+        #bloomStage.is-playing .bloom-halo { animation: haloReveal 2.0s ease-out 14.1s forwards; }
+        #bloomStage.is-playing .petal-outer { animation: petalBloomScale 1.75s cubic-bezier(0.22, 1, 0.36, 1) 14.0s forwards; }
+        #bloomStage.is-playing .petal-mid { animation: petalBloomScale 1.65s cubic-bezier(0.22, 1, 0.36, 1) 14.85s forwards; }
+        #bloomStage.is-playing .petal-inner { animation: petalBloomScale 1.5s cubic-bezier(0.22, 1, 0.36, 1) 15.65s forwards; }
+        #bloomStage.is-playing .bloom-center { animation: petalBloomScale 1.35s cubic-bezier(0.22, 1, 0.36, 1) 16.35s forwards; }
+        #bloomStage.is-playing .bloom-flower-sway { animation: gentleBloomSway 3.8s ease-in-out 16.6s infinite; }
+        #bloomStage.is-playing .sp-1 { animation: sparkleTwinkle 1.8s ease-in-out 15.9s infinite; }
+        #bloomStage.is-playing .sp-2 { animation: sparkleTwinkle 1.9s ease-in-out 16.2s infinite; }
+        #bloomStage.is-playing .sp-3 { animation: sparkleTwinkle 1.75s ease-in-out 16.5s infinite; }
+        #bloomStage.is-playing .sp-4 { animation: sparkleTwinkle 2.0s ease-in-out 16.1s infinite; }
+        #bloomStage.is-playing .sp-5 { animation: sparkleTwinkle 1.85s ease-in-out 16.8s infinite; }
+    </style>
+</head>
+
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-blush-900 start-locked">
+
+    <!-- =========================================================================
+         AUDIO LATAR KUSTOM (OPSIONAL — ISI src="" DENGAN FILE LAGU ANDA, ATAU
+         PILIH LAGU LANGSUNG DARI HP LEWAT TOMBOL "ATUR")
+         Jika kosong, tombol START akan otomatis memutar Melodi Kotak Musik lembut.
+    ========================================================================== -->
+    <audio id="customBgAudio" src="song/Olivia%20Rodrigo%20-%20u%20%2B%20me%20%3D%20%E2%9D%A4%EF%B8%8F%20(Lyrics).mp3" loop preload="auto"></audio>
+
+    <!-- =========================================================================
+         LAYAR PEMBUKA (START SCREEN) — TEKAN START UNTUK MASUK & PUTAR LAGU
+    ========================================================================== -->
+    <div id="startScreen" class="fixed inset-0 z-[60] flex items-center justify-center px-5 py-6 overflow-y-auto bg-gradient-to-b from-blush-100 via-blush-50 to-cream-100 transition-all duration-700">
+        <!-- Cahaya pastel lembut di latar layar start -->
+        <div class="absolute inset-0 pointer-events-none overflow-hidden">
+            <div class="absolute -top-20 -left-20 w-72 h-72 rounded-full bg-blush-200/60 blur-3xl"></div>
+            <div class="absolute -bottom-24 -right-20 w-80 h-80 rounded-full bg-blush-300/45 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 w-full max-w-[340px] sm:max-w-md floral-card border border-blush-200/90 rounded-[1.75rem] sm:rounded-[2rem] p-5 sm:p-9 text-center shadow-polaroid my-auto">
+            <div id="startIntroPanel" class="transition-all duration-300">
+                <!-- Pita Pastel Coquette (Inline SVG) -->
+                <div class="flex justify-center mb-4 animate-float-slow">
+                    <svg class="w-16 h-11 text-blush-500 drop-shadow-sm" viewBox="0 0 80 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M39 24C29 9 11 6 8 18C5 28 21 33 38 27" fill="#F9C6DA" stroke="#D15085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M41 24C51 9 69 6 72 18C75 28 59 33 42 27" fill="#F9C6DA" stroke="#D15085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M37 28L22 49L32 45L39 30" fill="#FCE1EC" stroke="#D15085" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M43 28L58 49L48 45L41 30" fill="#FCE1EC" stroke="#D15085" stroke-width="2" stroke-linejoin="round"/>
+                        <circle cx="40" cy="26" r="6" fill="#E873A2" stroke="#AD3869" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <h1 class="font-serif italic text-3xl sm:text-4xl font-bold text-blush-900 leading-snug mb-6 mt-1">
+                    dear for my lovely<br />
+                    <span class="font-script not-italic text-4xl sm:text-5xl text-blush-600 font-normal block mt-1.5">beautiful woman</span>
+                </h1>
+
+                <div class="mb-5 px-4 py-3 rounded-2xl bg-white/75 border border-blush-200/80 text-left">
+                    <div class="flex items-center justify-between text-xs font-semibold text-blush-700 mb-1.5">
+                        <label for="startVolumeSlider" class="flex items-center gap-1.5">
+                            <span>🔊</span>
+                            <span>Volume Lagu</span>
+                        </label>
+                        <span id="startVolumeLabel" class="text-blush-600">70%</span>
+                    </div>
+                    <input id="startVolumeSlider" type="range" min="0" max="100" value="70"
+                        class="w-full h-2 rounded-full accent-blush-500 cursor-pointer" />
+                </div>
+
+                <button id="startExperienceBtn" type="button"
+                    class="w-full min-h-[52px] px-7 py-3.5 rounded-full bg-gradient-to-r from-blush-500 via-blush-500 to-blush-600 text-white font-semibold tracking-wider text-sm sm:text-base shadow-lg hover:brightness-105 active:scale-[0.98] transition animate-pulse-glow flex items-center justify-center gap-2.5 cursor-pointer">
+                    <span>START</span>
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.84A1.5 1.5 0 004 4.11v11.78a1.5 1.5 0 002.3 1.27l9.344-5.891a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                </button>
+
+                <p class="text-[11px] text-blush-500/90 mt-4 flex items-center justify-center gap-1.5">
+                    <span>♪</span>
+                    <span>Tekan START untuk mulai &amp; putar lagunya</span>
+                </p>
+            </div>
+
+            <!-- Panel Animasi Bunga Tumbuh Saat Tombol START Ditekan -->
+            <div id="startBloomPanel" class="hidden opacity-0 transition-opacity duration-500">
+                <div id="bloomStage" class="w-full max-w-[235px] sm:max-w-[300px] mx-auto">
+                    <svg class="w-full h-auto overflow-visible drop-shadow-sm" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Animasi biji bunga disiram air lalu tumbuh mekar">
+                        <defs>
+                            <linearGradient id="soilGrad" x1="160" y1="266" x2="160" y2="312" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#D9A79C"/>
+                                <stop offset="55%" stop-color="#BE857B"/>
+                                <stop offset="100%" stop-color="#9E6860"/>
+                            </linearGradient>
+                            <linearGradient id="stemGrad" x1="160" y1="280" x2="160" y2="108" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#6B9E78"/>
+                                <stop offset="60%" stop-color="#84B891"/>
+                                <stop offset="100%" stop-color="#9BCBA6"/>
+                            </linearGradient>
+                            <linearGradient id="leafGrad" x1="0" y1="0" x2="48" y2="-28" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#76AA83"/>
+                                <stop offset="100%" stop-color="#AED8B6"/>
+                            </linearGradient>
+                            <radialGradient id="bloomHaloGrad" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#F9C6DA" stop-opacity="0.72"/>
+                                <stop offset="60%" stop-color="#FCE1EC" stop-opacity="0.32"/>
+                                <stop offset="100%" stop-color="#FFF8FA" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="outerPetalGrad" x1="0" y1="-56" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFF4F8"/>
+                                <stop offset="55%" stop-color="#FBD0E1"/>
+                                <stop offset="100%" stop-color="#F29BC0"/>
+                            </linearGradient>
+                            <linearGradient id="midPetalGrad" x1="0" y1="-44" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FCE1EC"/>
+                                <stop offset="55%" stop-color="#F5A6C7"/>
+                                <stop offset="100%" stop-color="#E36D9E"/>
+                            </linearGradient>
+                            <linearGradient id="innerPetalGrad" x1="0" y1="-30" x2="0" y2="0" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FFF0F5"/>
+                                <stop offset="65%" stop-color="#EE85B1"/>
+                                <stop offset="100%" stop-color="#D15085"/>
+                            </linearGradient>
+                            <linearGradient id="canGrad" x1="-26" y1="-12" x2="26" y2="30" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#FCE1EC"/>
+                                <stop offset="55%" stop-color="#F49EC0"/>
+                                <stop offset="100%" stop-color="#E873A2"/>
+                            </linearGradient>
+                        </defs>
+
+                        <ellipse cx="160" cy="306" rx="108" ry="16" fill="#F49EC0" fill-opacity="0.22"/>
+                        <path d="M 76 296 Q 114 268 160 266 Q 206 268 244 296 Q 204 312 160 312 Q 116 312 76 296 Z" fill="url(#soilGrad)"/>
+                        <ellipse cx="160" cy="276" rx="18" ry="4.5" fill="#8C5851" fill-opacity="0.55"/>
+
+                        <path d="M 96 290 Q 91 278 86 274 M 102 288 Q 103 277 106 273" stroke="#85B690" stroke-width="2.2" stroke-linecap="round"/>
+                        <path d="M 224 290 Q 229 278 234 274 M 218 288 Q 217 277 214 273" stroke="#85B690" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <g transform="translate(160, 276)">
+                            <g class="bloom-seed">
+                                <path d="M 0 -13 C 6.5 -5 7 4 0 7.5 C -7 4 -6.5 -5 0 -13 Z" fill="#C6866A" stroke="#8A523F" stroke-width="1.3"/>
+                                <path d="M -1.8 -6 C -3 -1 -2.5 3 -0.5 4.5" stroke="#F8D8C8" stroke-width="1.4" stroke-linecap="round" opacity="0.8"/>
+                            </g>
+                        </g>
+
+                        <g transform="translate(148, 274)"><circle class="soil-puff soil-puff-1" cx="0" cy="0" r="3" fill="#D9A79C"/></g>
+                        <g transform="translate(172, 274)"><circle class="soil-puff soil-puff-2" cx="0" cy="0" r="2.6" fill="#E8B8AC"/></g>
+
+                        <path class="stem-path" pathLength="100"
+                            d="M 160 279 C 153 242, 171 206, 158 168 C 151 146, 158 126, 160 108"
+                            stroke="url(#stemGrad)" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+
+                        <g transform="translate(157, 232)">
+                            <g class="bloom-leaf leaf-1">
+                                <path d="M 0 0 C -18 -2 -34 -14 -38 -28 C -20 -28 -5 -16 0 0 Z" fill="url(#leafGrad)"/>
+                                <path d="M -2 -2 C -14 -8 -24 -15 -32 -23" stroke="#E8F7EB" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+                            </g>
+                        </g>
+                        <g transform="translate(162, 212)">
+                            <g class="bloom-leaf leaf-2">
+                                <path d="M 0 0 C 18 -3 35 -14 40 -29 C 22 -29 6 -17 0 0 Z" fill="url(#leafGrad)"/>
+                                <path d="M 2 -2 C 14 -8 25 -15 33 -23" stroke="#E8F7EB" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+                            </g>
+                        </g>
+                        <g transform="translate(158, 176)">
+                            <g class="bloom-leaf leaf-3">
+                                <path d="M 0 0 C -14 -2 -28 -11 -31 -22 C -16 -22 -4 -12 0 0 Z" fill="url(#leafGrad)"/>
+                                <path d="M -2 -1 C -11 -6 -19 -12 -25 -18" stroke="#E8F7EB" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+                            </g>
+                        </g>
+                        <g transform="translate(159, 154)">
+                            <g class="bloom-leaf leaf-4">
+                                <path d="M 0 0 C 13 -2 25 -10 28 -20 C 15 -20 4 -11 0 0 Z" fill="url(#leafGrad)"/>
+                                <path d="M 2 -1 C 10 -6 17 -11 22 -16" stroke="#E8F7EB" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
+                            </g>
+                        </g>
+
+                        <path d="M 122 284 Q 160 272 198 284 Q 160 296 122 284 Z" fill="url(#soilGrad)"/>
+                        <circle cx="134" cy="291" r="2.2" fill="#8C5851" fill-opacity="0.45"/>
+                        <circle cx="182" cy="292" r="2.5" fill="#8C5851" fill-opacity="0.4"/>
+                        <circle cx="155" cy="295" r="1.8" fill="#F2CFC6" fill-opacity="0.45"/>
+
+                        <g transform="translate(160, 277)">
+                            <ellipse class="water-ripple water-ripple-1" cx="0" cy="0" rx="22" ry="6" stroke="#93C5FD" stroke-width="2" fill="none"/>
+                            <ellipse class="water-ripple water-ripple-2" cx="0" cy="0" rx="28" ry="8" stroke="#F49EC0" stroke-width="1.6" fill="none"/>
+                        </g>
+
+                        <g transform="translate(175, 193)"><path class="water-drop wd-1" d="M 0 0 C 3.5 5 3.5 9 0 11 C -3.5 9 -3.5 5 0 0 Z" fill="#93C5FD"/></g>
+                        <g transform="translate(169, 196)"><path class="water-drop wd-2" d="M 0 0 C 3 4.5 3 8 0 10 C -3 8 -3 4.5 0 0 Z" fill="#BFDBFE"/></g>
+                        <g transform="translate(181, 196)"><path class="water-drop wd-3" d="M 0 0 C 3 4.5 3 8 0 10 C -3 8 -3 4.5 0 0 Z" fill="#93C5FD"/></g>
+                        <g transform="translate(173, 199)"><path class="water-drop wd-4" d="M 0 0 C 3.2 4.8 3.2 8.5 0 10.5 C -3.2 8.5 -3.2 4.8 0 0 Z" fill="#60A5FA"/></g>
+                        <g transform="translate(179, 192)"><path class="water-drop wd-5" d="M 0 0 C 2.8 4.2 2.8 7.5 0 9.5 C -2.8 7.5 -2.8 4.2 0 0 Z" fill="#BAE6FD"/></g>
+                        <g transform="translate(167, 192)"><path class="water-drop wd-6" d="M 0 0 C 3 4.5 3 8 0 10 C -3 8 -3 4.5 0 0 Z" fill="#93C5FD"/></g>
+
+                        <g transform="translate(232, 178)">
+                            <g class="watering-can-anim">
+                                <path d="M 21 -6 C 41 -7 43 22 20 22" stroke="#D15085" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                <path d="M -24 14 L -54 -11 L -49 -18 L -22 2 Z" fill="#F49EC0" stroke="#D15085" stroke-width="1.6" stroke-linejoin="round"/>
+                                <ellipse cx="-54" cy="-16" rx="4.5" ry="9" transform="rotate(38 -54 -16)" fill="#FCE1EC" stroke="#D15085" stroke-width="1.6"/>
+                                <path d="M -23 -12 L 21 -12 C 25 -12 27 -8 26 -4 L 21 24 C 20 28 16 30 12 30 L -14 30 C -18 30 -22 28 -23 24 L -28 -4 C -29 -8 -27 -12 -23 -12 Z" fill="url(#canGrad)" stroke="#D15085" stroke-width="1.8"/>
+                                <path d="M -25 -12 Q 0 -19 23 -12" stroke="#D15085" stroke-width="2" fill="#FFF0F5"/>
+                                <path d="M 0 15 C -7 10 -8 4 -3.5 3 C -1.5 2.5 0 4.5 0 5.5 C 0 4.5 1.5 2.5 3.5 3 C 8 4 7 10 0 15 Z" fill="#FFFFFF" fill-opacity="0.88"/>
+                            </g>
+                        </g>
+
+                        <g transform="translate(160, 108)">
+                            <g class="bloom-flower-sway">
+                                <circle class="bloom-halo" cx="0" cy="0" r="66" fill="url(#bloomHaloGrad)"/>
+
+                                <g class="bloom-bud">
+                                    <path d="M 0 -22 C 11 -14 12 2 0 7 C -12 2 -11 -14 0 -22 Z" fill="#F49EC0" stroke="#D15085" stroke-width="1.2"/>
+                                    <path d="M -7 4 Q 0 -4 7 4 Q 0 10 -7 4 Z" fill="#76AA83"/>
+                                </g>
+
+                                <g class="petal-layer petal-outer">
+                                    <g transform="rotate(0)"><path d="M 0 0 C -19 -14 -24 -44 -8 -56 L 0 -49 L 8 -56 C 24 -44 19 -14 0 0 Z" fill="url(#outerPetalGrad)" stroke="#E873A2" stroke-opacity="0.35" stroke-width="1"/></g>
+                                    <g transform="rotate(60)"><path d="M 0 0 C -19 -14 -24 -44 -8 -56 L 0 -49 L 8 -56 C 24 -44 19 -14 0 0 Z" fill="url(#outerPetalGrad)" stroke="#E873A2" stroke-opacity="0.35" stroke-width="1"/></g>
+                                    <g transform="rotate(120)"><path d="M 0 0 C -19 -14 -24 -44 -8 -56 L 0 -49 L 8 -56 C 24 -44 19 -14 0 0 Z" fill="url(#outerPetalGrad)" stroke="#E873A2" stroke-opacity="0.35" stroke-width="1"/></g>
+                                    <g transform="rotate(180)"><path d="M 0 0 C -19 -14 -24 -44 -8 -56 L 0 -49 L 8 -56 C 24 -44 19 -14 0 0 Z" fill="url(#outerPetalGrad)" stroke="#E873A2" stroke-opacity="0.35" stroke-width="1"/></g>
+                                    <g transform="rotate(240)"><path d="M 0 0 C -19 -14 -24 -44 -8 -56 L 0 -49 L 8 -56 C 24 -44 19 -14 0 0 Z" fill="url(#outerPetalGrad)" stroke="#E873A2" stroke-opacity="0.35" stroke-width="1"/></g>
+                                    <g transform="rotate(300)"><path d="M 0 0 C -19 -14 -24 -44 -8 -56 L 0 -49 L 8 -56 C 24 -44 19 -14 0 0 Z" fill="url(#outerPetalGrad)" stroke="#E873A2" stroke-opacity="0.35" stroke-width="1"/></g>
+                                </g>
+
+                                <g class="petal-layer petal-mid">
+                                    <g transform="rotate(30)"><path d="M 0 0 C -15 -11 -18 -34 -6 -43 L 0 -38 L 6 -43 C 18 -34 15 -11 0 0 Z" fill="url(#midPetalGrad)" stroke="#D15085" stroke-opacity="0.28" stroke-width="0.9"/></g>
+                                    <g transform="rotate(90)"><path d="M 0 0 C -15 -11 -18 -34 -6 -43 L 0 -38 L 6 -43 C 18 -34 15 -11 0 0 Z" fill="url(#midPetalGrad)" stroke="#D15085" stroke-opacity="0.28" stroke-width="0.9"/></g>
+                                    <g transform="rotate(150)"><path d="M 0 0 C -15 -11 -18 -34 -6 -43 L 0 -38 L 6 -43 C 18 -34 15 -11 0 0 Z" fill="url(#midPetalGrad)" stroke="#D15085" stroke-opacity="0.28" stroke-width="0.9"/></g>
+                                    <g transform="rotate(210)"><path d="M 0 0 C -15 -11 -18 -34 -6 -43 L 0 -38 L 6 -43 C 18 -34 15 -11 0 0 Z" fill="url(#midPetalGrad)" stroke="#D15085" stroke-opacity="0.28" stroke-width="0.9"/></g>
+                                    <g transform="rotate(270)"><path d="M 0 0 C -15 -11 -18 -34 -6 -43 L 0 -38 L 6 -43 C 18 -34 15 -11 0 0 Z" fill="url(#midPetalGrad)" stroke="#D15085" stroke-opacity="0.28" stroke-width="0.9"/></g>
+                                    <g transform="rotate(330)"><path d="M 0 0 C -15 -11 -18 -34 -6 -43 L 0 -38 L 6 -43 C 18 -34 15 -11 0 0 Z" fill="url(#midPetalGrad)" stroke="#D15085" stroke-opacity="0.28" stroke-width="0.9"/></g>
+                                </g>
+
+                                <g class="petal-layer petal-inner">
+                                    <g transform="rotate(18)"><path d="M 0 0 C -11 -8 -13 -24 0 -29 C 13 -24 11 -8 0 0 Z" fill="url(#innerPetalGrad)"/></g>
+                                    <g transform="rotate(90)"><path d="M 0 0 C -11 -8 -13 -24 0 -29 C 13 -24 11 -8 0 0 Z" fill="url(#innerPetalGrad)"/></g>
+                                    <g transform="rotate(162)"><path d="M 0 0 C -11 -8 -13 -24 0 -29 C 13 -24 11 -8 0 0 Z" fill="url(#innerPetalGrad)"/></g>
+                                    <g transform="rotate(234)"><path d="M 0 0 C -11 -8 -13 -24 0 -29 C 13 -24 11 -8 0 0 Z" fill="url(#innerPetalGrad)"/></g>
+                                    <g transform="rotate(306)"><path d="M 0 0 C -11 -8 -13 -24 0 -29 C 13 -24 11 -8 0 0 Z" fill="url(#innerPetalGrad)"/></g>
+                                </g>
+
+                                <g class="bloom-center">
+                                    <circle cx="0" cy="0" r="10.5" fill="#FDE68A" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1.2"/>
+                                    <circle cx="0" cy="0" r="6" fill="#FEF3C7"/>
+                                    <circle cx="0" cy="-13" r="2" fill="#FDE68A"/>
+                                    <circle cx="11" cy="-6" r="1.8" fill="#FDE68A"/>
+                                    <circle cx="10" cy="8" r="2" fill="#FBBF24"/>
+                                    <circle cx="-10" cy="8" r="1.8" fill="#FDE68A"/>
+                                    <circle cx="-11" cy="-6" r="2" fill="#FBBF24"/>
+                                    <circle cx="0" cy="13" r="1.8" fill="#FDE68A"/>
+                                </g>
+
+                                <g transform="translate(-58, -36)"><path class="bloom-sparkle sp-1" d="M 0 -8 L 2 -2 L 8 0 L 2 2 L 0 8 L -2 2 L -8 0 L -2 -2 Z" fill="#FBBF24"/></g>
+                                <g transform="translate(60, -28)"><path class="bloom-sparkle sp-2" d="M 0 -7 L 1.8 -1.8 L 7 0 L 1.8 1.8 L 0 7 L -1.8 1.8 L -7 0 L -1.8 -1.8 Z" fill="#E873A2"/></g>
+                                <g transform="translate(52, 34)"><path class="bloom-sparkle sp-3" d="M 0 -6 L 1.5 -1.5 L 6 0 L 1.5 1.5 L 0 6 L -1.5 1.5 L -6 0 L -1.5 -1.5 Z" fill="#FBBF24"/></g>
+                                <g transform="translate(-54, 28)"><path class="bloom-sparkle sp-4" d="M 0 -6.5 L 1.6 -1.6 L 6.5 0 L 1.6 1.6 L 0 6.5 L -1.6 1.6 L -6.5 0 L -1.6 -1.6 Z" fill="#F49EC0"/></g>
+                                <g transform="translate(4, -68)"><path class="bloom-sparkle sp-5" d="M 0 -7.5 L 1.8 -1.8 L 7.5 0 L 1.8 1.8 L 0 7.5 L -1.8 1.8 L -7.5 0 L -1.8 -1.8 Z" fill="#FDE68A"/></g>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <p id="bloomCaption" class="font-serif italic text-lg sm:text-2xl text-blush-900 mt-1 min-h-[2.2rem] transition-opacity duration-300">
+                    Sebuah benih kecil jatuh ke tanah...
+                </p>
+
+                <button id="skipBloomBtn" type="button"
+                    class="mt-3 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-blush-100/90 hover:bg-blush-200/80 text-blush-700 text-xs font-semibold transition cursor-pointer">
+                    <span>Masuk ke cerita</span>
+                    <span>→</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         PROGRESS BAR BACA DI BAGIAN ATAS LAYAR
+    ========================================================================== -->
+    <div class="fixed top-0 left-0 right-0 h-1.5 bg-blush-100/80 z-40">
+        <div id="scrollProgressBar" class="h-full w-0 bg-gradient-to-r from-blush-300 via-blush-500 to-blush-600 rounded-r-full transition-[width] duration-150"></div>
+    </div>
+
+    <!-- =========================================================================
+         CANVAS BUNGA & KELOPAK SAKURA JATUH DI LAYAR DEPAN (FOREGROUND) & KONFETI
+         (pointer-events-none agar tidak mengganggu sentuhan, scroll, atau swipe)
+    ========================================================================== -->
+    <canvas id="ambientCanvas" class="fixed inset-0 pointer-events-none z-[62]"></canvas>
+    <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- =========================================================================
+         INPUT FILE TERSEMBUNYI UNTUK UPLOAD FOTO MANUAL DARI HP / LAPTOP
+    ========================================================================== -->
+    <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+
+    <!-- =========================================================================
+         KONTEN UTAMA WEBSITE (SCROLLYTELLING BERKELANJUTAN)
+    ========================================================================== -->
+    <main class="relative w-full max-w-full overflow-x-hidden">
+
+        <!-- =====================================================================
+             HERO PEMBUKA (PAS 1 LAYAR HP - 100svh)
+        ====================================================================== -->
+        <header id="pembuka" class="relative min-h-[100svh] flex flex-col items-center justify-center text-center px-5 pt-12 pb-24">
+            <div class="max-w-2xl mx-auto w-full relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 backdrop-blur-sm border border-blush-200 text-blush-600 text-xs font-medium tracking-widest uppercase shadow-sm mb-5">
+                    <span>✿</span>
+                    <span class="js-birthday-date">Hari Istimewamu</span>
+                    <span>•</span>
+                    <span>Ke-<span class="js-age">23</span> Tahun</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-6xl font-bold text-blush-900 leading-[1.15] mb-3">
+                    Selamat Ulang Tahun,<br />
+                    <span class="font-script text-5xl sm:text-7xl text-blush-600 font-normal block mt-2 js-partner-name">My Kuchu Puchu</span>
+                </h1>
+
+                <p class="font-serif italic text-lg sm:text-2xl text-blush-800/85 max-w-xl mx-auto mt-4 leading-relaxed">
+                    “Untuk kamu yang selalu bikin hari biasa terasa hangat dan nyaman buat pulang.”
+                </p>
+
+                <!-- Kartu Pengantar Kecil -->
+                <div class="mt-7 sm:mt-8 floral-card rounded-3xl border border-blush-200/90 p-5 sm:p-6 max-w-lg mx-auto">
+                    <p class="text-xs sm:text-sm text-blush-800/85 leading-relaxed">
+                        Halaman ini aku buat pelan-pelan untuk ulang tahunmu yang ke-<span class="font-semibold js-age">23</span>. Gulir ke bawah ya, ada potongan cerita dan kenangan kita selama ini.
+                    </p>
+                </div>
+
+                <!-- Indikator Gulir Pelan -->
+                <div class="mt-9 flex flex-col items-center gap-1.5 text-blush-500 animate-float-slow">
+                    <span class="text-[11px] uppercase tracking-[0.25em] font-semibold">Gulir Pelan</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Container Seluruh Bab Cerita -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+
+            <!-- =================================================================
+                 BAB 1: AWAL PERTEMUAN (PUISI & KATA MANIS UTUH)
+            ================================================================== -->
+            <section id="bab-1" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-8 sm:mb-12 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Bab Pertama
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Awal Kita Bertemu
+                    </h2>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-3 sm:mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-10 md:gap-16 items-center">
+                    <!-- SLOT FOTO #1 (KOSONG — SIAP INPUT MANUAL) -->
+                    <div class="reveal-left">
+                        <div class="floral-polaroid p-3 pb-6 sm:p-4 sm:pb-8 rounded-2xl shadow-polaroid border border-blush-200/70 rotate-0 sm:-rotate-1 hover:rotate-0 transition-transform duration-500 relative max-w-sm mx-auto md:max-w-none">
+                            <!-- MANUAL DI KODE: Isi atribut src="" di bawah jika ingin menanam foto langsung -->
+                            <div class="photo-slot group relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-1">
+                                <img src="pitcure/kenangan%20%231.webp" alt="Kenangan Awal Pertemuan" class="slot-img hidden w-full h-full object-cover" />
+                                <div class="slot-placeholder flex flex-col items-center justify-center text-center p-5">
+                                    <span class="text-3xl mb-2">📷</span>
+                                    <p class="font-serif text-lg font-semibold text-blush-800">Foto Kenangan #1</p>
+                                    <p class="text-xs text-blush-600/80 mt-1">Tap untuk masukkan foto awal pertemuan kita</p>
+                                </div>
+                            </div>
+                            <p class="font-script text-xl sm:text-2xl text-blush-700 text-center mt-4">Hari di mana semuanya bermula ♡</p>
+                        </div>
+                    </div>
+
+                    <!-- CERITA & PUISI BAB 1 -->
+                    <div class="reveal-right space-y-5 sm:space-y-6">
+                        <div class="floral-card backdrop-blur-sm p-5 sm:p-8 rounded-3xl border border-blush-200/90">
+                            <p class="text-[11px] sm:text-xs uppercase tracking-widest text-blush-500 font-semibold mb-1.5 sm:mb-2">Kisah Kita — Bagian 01</p>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-blush-900 mb-3 sm:mb-4 leading-snug">
+                                Dari Obrolan Sederhana
+                            </h3>
+                            <p class="text-sm sm:text-base text-blush-800/85 leading-relaxed mb-3.5 sm:mb-4">
+                                Aku masih ingat awal kita mulai sering ngobrol. Berawal dari percakapan ringan yang santai, sampai lama-lama hariku rasanya kurang kalau belum dengar kabarmu.
+                            </p>
+                            <p class="text-sm sm:text-base text-blush-800/85 leading-relaxed">
+                                Dari sekian banyak orang yang pernah aku temui, ketemu kamu tetap jadi hal paling aku syukuri sampai sekarang.
+                            </p>
+                        </div>
+
+                        <!-- Kutipan Puisi Mini -->
+                        <blockquote class="floral-quote relative pl-5 pr-5 py-4 sm:py-5 rounded-2xl border border-blush-200/80 border-l-4 border-l-blush-400 italic font-serif text-base sm:text-xl text-blush-800 leading-relaxed">
+                            “Dulu tanggal di kalender lewat begitu saja. Sejak ada kamu, hampir setiap hari punya cerita kecil yang sayang kalau dilewatkan.”
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAB 2: JATUH CINTA & HARI JADI KITA (PUISI & KATA MANIS UTUH)
+            ================================================================== -->
+            <section id="bab-2" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-8 sm:mb-12 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Bab Kedua
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Saat Aku Memilihmu
+                    </h2>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-3 sm:mt-4"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-10 md:gap-16 items-center">
+                    <!-- CERITA & PUISI BAB 2 -->
+                    <div class="reveal-left order-2 md:order-1 space-y-5 sm:space-y-6">
+                        <div class="floral-card backdrop-blur-sm p-5 sm:p-8 rounded-3xl border border-blush-200/90">
+                            <p class="text-[11px] sm:text-xs uppercase tracking-widest text-blush-500 font-semibold mb-1.5 sm:mb-2">Kisah Kita — Bagian 02</p>
+                            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-blush-900 mb-3 sm:mb-4 leading-snug">
+                                Nyaman dengan Orang yang Sama
+                            </h3>
+                            <p class="text-sm sm:text-base text-blush-800/85 leading-relaxed mb-3.5 sm:mb-4">
+                                Sejak kita jalan berdua, aku baru sadar kalau rasa sayang sering datang dari hal-hal kecil. Cara kamu dengerin ceritaku, senyum kamu tiap lagi senang, dan rasa tenang setiap ada di sebelahmu.
+                            </p>
+                            <p class="text-sm sm:text-base text-blush-800/85 leading-relaxed">
+                                Terima kasih ya, sudah mau membuka hati dan ngajak aku jalan bareng sampai sejauh ini.
+                            </p>
+                        </div>
+
+                        <!-- Bait Puisi Pendek -->
+                        <div class="floral-quote p-5 sm:p-6 rounded-3xl border border-blush-200">
+                            <p class="font-serif italic text-base sm:text-lg text-blush-900 leading-relaxed">
+                                “Aku suka caraku jatuh cinta ke kamu.<br />
+                                Dari pagi waktu kamu masih ngantuk,<br />
+                                sore waktu kamu cerita panjang lebar,<br />
+                                sampai malam saat aku bersyukur masih ada kamu di sisiku.”
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- DUA BINGKAI FOTO BERTUMPUK ESTETIK (SLOT #2 & SLOT #3) -->
+                    <div class="reveal-right order-1 md:order-2 grid grid-cols-2 gap-3 sm:gap-5 items-start">
+                        <!-- SLOT FOTO #2 -->
+                        <div class="floral-polaroid p-2 pb-4 sm:p-3 sm:pb-7 rounded-2xl shadow-polaroid border border-blush-200/70 -rotate-1 sm:-rotate-2 hover:rotate-0 transition-transform duration-500">
+                            <!-- MANUAL DI KODE: Isi src="" -->
+                            <div class="photo-slot group relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-2">
+                                <img src="pitcure/kenangan%20%232.JPG" alt="Foto Kenangan 2" class="slot-img hidden w-full h-full object-cover" />
+                                <div class="slot-placeholder flex flex-col items-center justify-center text-center p-3">
+                                    <span class="text-2xl mb-1">🌸</span>
+                                    <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto #2</p>
+                                </div>
+                            </div>
+                            <p class="font-script text-base sm:text-xl text-blush-700 text-center mt-2.5">Moment with you</p>
+                        </div>
+
+                        <!-- SLOT FOTO #3 -->
+                        <div class="floral-polaroid p-2 pb-4 sm:p-3 sm:pb-7 rounded-2xl shadow-polaroid border border-blush-200/70 rotate-1 sm:rotate-2 hover:rotate-0 transition-transform duration-500 mt-5 sm:mt-12">
+                            <!-- MANUAL DI KODE: Isi src="" -->
+                            <div class="photo-slot group relative w-full aspect-[3/4] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-3">
+                                <img src="pitcure/kenangan%20%233.JPG" alt="Foto Kenangan 3" class="slot-img hidden w-full h-full object-cover" />
+                                <div class="slot-placeholder flex flex-col items-center justify-center text-center p-3">
+                                    <span class="text-2xl mb-1">🎀</span>
+                                    <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto #3</p>
+                                </div>
+                            </div>
+                            <p class="font-script text-base sm:text-xl text-blush-700 text-center mt-2.5">Kita berdua ♡</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAB 3: GALERI TAWA & KENANGAN KECIL (3 POLAROID)
+            ================================================================== -->
+            <section id="bab-3" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-8 sm:mb-12 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Bab Ketiga
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Tawa Kecil yang Selalu Aku Ingat
+                    </h2>
+                    <p class="text-sm sm:text-base text-blush-700/85 max-w-xl mt-2.5 leading-relaxed">
+                        Jalan sore, makanan yang dibagi dua, sampai foto-foto random kita yang masih bikin senyum tiap dilihat lagi.
+                    </p>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-4"></div>
+                </div>
+
+                <!-- Grid 3 Polaroid Kenangan (SLOT #4, #5, #6) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 relative z-10 max-w-sm mx-auto sm:max-w-none">
+                    <!-- SLOT FOTO #4 -->
+                    <div class="story-reveal floral-polaroid p-3 pb-6 sm:p-3.5 sm:pb-7 rounded-2xl shadow-polaroid border border-blush-200/70 sm:-rotate-2 hover:rotate-0 transition-all duration-500">
+                        <div class="photo-slot group relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-4">
+                            <img src="pitcure/kenangan%20%234.webp" alt="Foto Kenangan 4" class="slot-img hidden w-full h-full object-cover" />
+                            <div class="slot-placeholder flex flex-col items-center justify-center text-center p-4">
+                                <span class="text-2xl mb-1.5">🌷</span>
+                                <p class="font-serif text-base font-semibold text-blush-800">Foto #4</p>
+                            </div>
+                        </div>
+                        <p class="font-script text-xl text-blush-700 text-center mt-3.5">Momen tawa paling lepas</p>
+                    </div>
+
+                    <!-- SLOT FOTO #5 -->
+                    <div class="story-reveal floral-polaroid p-3 pb-6 sm:p-3.5 sm:pb-7 rounded-2xl shadow-polaroid border border-blush-200/70 sm:translate-y-4 hover:translate-y-0 transition-all duration-500" style="transition-delay: 120ms;">
+                        <div class="photo-slot group relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-5">
+                            <img src="pitcure/kenangan%20%235.jpg" alt="Foto Kenangan 5" class="slot-img hidden w-full h-full object-cover" />
+                            <div class="slot-placeholder flex flex-col items-center justify-center text-center p-4">
+                                <span class="text-2xl mb-1.5">🍰</span>
+                                <p class="font-serif text-base font-semibold text-blush-800">Foto #5</p>
+                            </div>
+                        </div>
+                        <p class="font-script text-xl text-blush-700 text-center mt-3.5">Kencan manis bersamamu</p>
+                    </div>
+
+                    <!-- SLOT FOTO #6 -->
+                    <div class="story-reveal floral-polaroid p-3 pb-6 sm:p-3.5 sm:pb-7 rounded-2xl shadow-polaroid border border-blush-200/70 sm:rotate-2 hover:rotate-0 transition-all duration-500" style="transition-delay: 240ms;">
+                        <div class="photo-slot group relative w-full aspect-square rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-6">
+                            <img src="pitcure/kenangan%20%236.JPG" alt="Foto Kenangan 6" class="slot-img hidden w-full h-full object-cover" />
+                            <div class="slot-placeholder flex flex-col items-center justify-center text-center p-4">
+                                <span class="text-2xl mb-1.5">✨</span>
+                                <p class="font-serif text-base font-semibold text-blush-800">Foto #6</p>
+                            </div>
+                        </div>
+                        <p class="font-script text-xl text-blush-700 text-center mt-3.5">Hari sederhana penuh cinta</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAB 4: PELANGI SETELAH HUJAN (PUISI & REFLEKSI UTUH)
+            ================================================================== -->
+            <section id="bab-4" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-8 sm:mb-12 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Bab Keempat
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Sabar &amp; Tumbuh Bareng
+                    </h2>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-3 sm:mt-4"></div>
+                </div>
+
+                <div class="story-reveal floral-card backdrop-blur-md rounded-3xl sm:rounded-[2rem] border border-blush-200/90 overflow-hidden relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-12 items-stretch">
+                        <!-- SLOT FOTO #7 -->
+                        <div class="md:col-span-5 p-4 sm:p-6 flex items-center justify-center">
+                            <div class="photo-slot group relative w-full aspect-[4/5] rounded-2xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="slot-7">
+                                <img src="pitcure/kenangan%20%237.jpg" alt="Foto Tumbuh Bersama" class="slot-img hidden w-full h-full object-cover" />
+                                <div class="slot-placeholder flex flex-col items-center justify-center text-center p-5">
+                                    <span class="text-3xl mb-2">🤍</span>
+                                    <p class="font-serif text-lg font-semibold text-blush-800">Foto Kenangan #7</p>
+                                    <p class="text-xs text-blush-600/80 mt-1">Tap untuk pilih foto favorit kalian</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NARASI & PUISI BAB 4 -->
+                        <div class="md:col-span-7 p-5 sm:p-8 md:p-10 flex flex-col justify-center space-y-4 sm:space-y-5">
+                            <p class="text-[11px] sm:text-xs uppercase tracking-widest text-blush-500 font-semibold">Kisah Kita — Bagian 04</p>
+                            <h3 class="font-serif text-2xl sm:text-4xl font-bold text-blush-900 leading-snug">
+                                Terima Kasih Sudah Tetap di Sini
+                            </h3>
+                            <p class="text-sm sm:text-base text-blush-800/85 leading-relaxed">
+                                Jalan kita juga sering ada capeknya, beda pendapatnya, atau hari-hari yang berat. Tapi yang paling aku syukuri, tiap ada masalah kita selalu pilih duduk bareng dan nyelesain semuanya pelan-pelan.
+                            </p>
+                            <div class="floral-quote p-4 sm:p-5 rounded-2xl border border-blush-200/80">
+                                <p class="font-serif italic text-base sm:text-lg text-blush-800 leading-relaxed">
+                                    “Semoga di umur barumu ini, langkah kita makin sejalan, hati kita makin tenang, dan kita terus tumbuh bareng dengan cara yang baik.”
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 SECTION: OUR JOURNEY (PERJALANAN KITA DENGAN 4 MOMEN FOTO)
+            ================================================================== -->
+            <section id="our-journey" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-10 sm:mb-14 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Our Journey
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Perjalanan Kita Sejauh Ini
+                    </h2>
+                    <p class="text-sm sm:text-base text-blush-700/85 max-w-xl mt-2.5 sm:mt-3 leading-relaxed">
+                        Dari awal yang masih malu-malu sampai hari ini di ulang tahunmu yang ke-<span class="js-age">23</span>, setiap fasenya punya tempat sendiri di ingatanku.
+                    </p>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-4"></div>
+                </div>
+
+                <!-- Linimasa Our Journey (4 Momen Foto) -->
+                <div class="relative z-10 max-w-3xl mx-auto">
+                    <div class="absolute left-4 sm:left-6 md:left-1/2 top-2 bottom-2 w-0.5 bg-gradient-to-b from-blush-200 via-blush-400/80 to-blush-200 md:-translate-x-1/2 pointer-events-none"></div>
+
+                    <div class="space-y-8 sm:space-y-12">
+                        <!-- JOURNEY #1 -->
+                        <div class="story-reveal relative pl-11 sm:pl-16 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div class="absolute left-2 sm:left-4 md:left-1/2 top-6 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blush-400 border-4 border-blush-50 shadow-sm z-10"></div>
+
+                            <div class="floral-polaroid p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-2xl shadow-polaroid border border-blush-200/70 md:mr-2">
+                                <div class="photo-slot group relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="journey-1">
+                                    <img src="pitcure/journey%20%231.webp" alt="Our Journey Fase 1" class="slot-img hidden w-full h-full object-cover" />
+                                    <div class="slot-placeholder flex flex-col items-center justify-center text-center p-3">
+                                        <span class="text-2xl mb-1">🌸</span>
+                                        <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto Journey #1</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 md:mt-0 floral-card backdrop-blur-sm p-4 sm:p-6 rounded-2xl border border-blush-200/90 md:ml-2">
+                                <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-blush-500 mb-1">Fase 01 • Awal Mula</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-blush-900 mb-1.5">Saat Pertama Kali Jalan Bareng</h3>
+                                <p class="text-xs sm:text-sm text-blush-800/85 leading-relaxed">
+                                    Berawal dari sapaan canggung, pelan-pelan kamu jadi orang yang paling aku tunggu ceritanya tiap hari.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- JOURNEY #2 -->
+                        <div class="story-reveal relative pl-11 sm:pl-16 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div class="absolute left-2 sm:left-4 md:left-1/2 top-6 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blush-500 border-4 border-blush-50 shadow-sm z-10"></div>
+
+                            <div class="md:order-2 floral-polaroid p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-2xl shadow-polaroid border border-blush-200/70 md:ml-2">
+                                <div class="photo-slot group relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="journey-2">
+                                    <img src="pitcure/journey%20%232.jpg" alt="Our Journey Fase 2" class="slot-img hidden w-full h-full object-cover" style="object-position: 50% 12%;" />
+                                    <div class="slot-placeholder flex flex-col items-center justify-center text-center p-3">
+                                        <span class="text-2xl mb-1">🌷</span>
+                                        <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto Journey #2</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 md:mt-0 md:order-1 floral-card backdrop-blur-sm p-4 sm:p-6 rounded-2xl border border-blush-200/90 md:mr-2 md:text-right">
+                                <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-blush-500 mb-1">Fase 02 • Petualangan Kecil</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-blush-900 mb-1.5">Bahagia dari Hal Sederhana</h3>
+                                <p class="text-xs sm:text-sm text-blush-800/85 leading-relaxed">
+                                    Tempat-tempat yang kita datangi dan obrolan receh di jalan bikin hari biasa jadi kenangan yang susah dilupa.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- JOURNEY #3 -->
+                        <div class="story-reveal relative pl-11 sm:pl-16 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div class="absolute left-2 sm:left-4 md:left-1/2 top-6 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blush-400 border-4 border-blush-50 shadow-sm z-10"></div>
+
+                            <div class="floral-polaroid p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-2xl shadow-polaroid border border-blush-200/70 md:mr-2">
+                                <div class="photo-slot group relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="journey-3">
+                                    <img src="pitcure/journey%20%233.jpeg" alt="Our Journey Fase 3" class="slot-img hidden w-full h-full object-cover" />
+                                    <div class="slot-placeholder flex flex-col items-center justify-center text-center p-3">
+                                        <span class="text-2xl mb-1">🎀</span>
+                                        <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto Journey #3</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 md:mt-0 floral-card backdrop-blur-sm p-4 sm:p-6 rounded-2xl border border-blush-200/90 md:ml-2">
+                                <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-blush-500 mb-1">Fase 03 • Tumbuh Bersama</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-blush-900 mb-1.5">Saling Jaga di Setiap Waktu</h3>
+                                <p class="text-xs sm:text-sm text-blush-800/85 leading-relaxed">
+                                    Kita belajar lebih sabar, saling nguatin pas lagi capek, dan selalu balik lagi ke satu sama lain.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- JOURNEY #4 -->
+                        <div class="story-reveal relative pl-11 sm:pl-16 md:pl-0 md:grid md:grid-cols-2 md:gap-10 items-center">
+                            <div class="absolute left-2 sm:left-4 md:left-1/2 top-6 md:top-1/2 md:-translate-y-1/2 md:-translate-x-1/2 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-blush-500 border-4 border-blush-50 shadow-sm z-10"></div>
+
+                            <div class="md:order-2 floral-polaroid p-2.5 pb-4 sm:p-3 sm:pb-5 rounded-2xl shadow-polaroid border border-blush-200/70 md:ml-2">
+                                <div class="photo-slot group relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 border-2 border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default transition hover:border-blush-500" data-slot-id="journey-4">
+                                    <img src="pitcure/journey%20%234.jpeg" alt="Our Journey Fase 4" class="slot-img hidden w-full h-full object-cover" />
+                                    <div class="slot-placeholder flex flex-col items-center justify-center text-center p-3">
+                                        <span class="text-2xl mb-1">🎂</span>
+                                        <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto Journey #4</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-3 md:mt-0 md:order-1 floral-card backdrop-blur-sm p-4 sm:p-6 rounded-2xl border border-blush-200/90 md:mr-2 md:text-right">
+                                <span class="inline-block text-[11px] font-semibold uppercase tracking-widest text-blush-500 mb-1">Fase 04 • Hari Ini &amp; Seterusnya</span>
+                                <h3 class="font-serif text-xl sm:text-2xl font-bold text-blush-900 mb-1.5">Menyambut Usia ke-<span class="js-age">23</span> Bareng Kamu</h3>
+                                <p class="text-xs sm:text-sm text-blush-800/85 leading-relaxed">
+                                    Semoga langkah kita masih panjang, dipenuhi doa baik, dan tetap searah ke depannya.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 SECTION: KARTU UCAPAN & KENANGAN (SWIPEABLE CARD STACK)
+            ================================================================== -->
+            <section id="kartu-ucapan" class="relative py-12 sm:py-20 overflow-x-clip">
+                <div class="story-reveal flex flex-col items-center text-center mb-7 sm:mb-10 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2 sm:mb-3">
+                        Kartu Ucapan &amp; Momen
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Geser Kartu Kenangan Kita
+                    </h2>
+                    <p class="text-xs sm:text-base text-blush-700/85 max-w-md sm:max-w-xl mt-2 leading-relaxed px-2">
+                        Geser kartunya ke kiri atau kanan untuk baca ucapan dan lihat foto-foto kita.
+                    </p>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-3.5"></div>
+                </div>
+
+                <!-- Tumpukan Kartu Swipeable (Proporsi Ringkas & Pas di Layar HP) -->
+                <div class="story-reveal w-full max-w-[280px] sm:max-w-[360px] mx-auto px-1 relative z-10">
+                    <div id="wishCardDeck" class="relative w-full h-[355px] sm:h-[445px]">
+                        <!-- Kartu dirender dinamis oleh JavaScript -->
+                    </div>
+
+                    <!-- Kontrol Navigasi Kartu (Berjarak Aman dari Tumpukan Kartu) -->
+                    <div class="mt-8 flex items-center justify-between gap-3 px-1">
+                        <button id="prevWishCardBtn" type="button" aria-label="Kartu Sebelumnya"
+                            class="min-w-[44px] min-h-[44px] rounded-full bg-white/95 border border-blush-200 text-blush-700 shadow-soft flex items-center justify-center hover:bg-blush-50 active:scale-95 transition cursor-pointer shrink-0">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+
+                        <div class="text-center min-w-0">
+                            <p id="wishCardCounter" class="text-[11px] sm:text-xs font-semibold tracking-widest text-blush-700 uppercase">Kartu 1 / 8</p>
+                            <p class="text-[10px] sm:text-[11px] text-blush-500 mt-0.5">← Geser kartu kiri / kanan →</p>
+                        </div>
+
+                        <button id="nextWishCardBtn" type="button" aria-label="Kartu Berikutnya"
+                            class="min-w-[44px] min-h-[44px] rounded-full bg-gradient-to-r from-blush-500 to-blush-600 text-white shadow-soft flex items-center justify-center hover:brightness-105 active:scale-95 transition cursor-pointer shrink-0">
+                            <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAB 5: SURAT & PUISI ULANG TAHUN (4 BAIT UTUH)
+            ================================================================== -->
+            <section id="bab-5" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-8 sm:mb-12 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Bab Kelima
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Surat Kecil di Hari Lahirmu
+                    </h2>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-3 sm:mt-4"></div>
+                </div>
+
+                <!-- Kartu Surat Kertas Romantis -->
+                <div class="story-reveal max-w-2xl mx-auto relative z-10">
+                    <div class="floral-letter letter-paper-lines p-6 sm:p-12 rounded-3xl sm:rounded-[2rem] border border-blush-200/90 relative overflow-hidden">
+                        <div class="text-center mb-7">
+                            <span class="text-blush-400 text-lg">❦</span>
+                            <h3 class="font-serif italic text-2xl sm:text-3xl font-bold text-blush-900 mt-1">
+                                Untuk Kamu yang Selalu Aku Syukuri
+                            </h3>
+                            <p class="text-xs uppercase tracking-[0.2em] text-blush-500 mt-2">
+                                Untuk <span class="js-partner-name">My Kuchu Puchu</span> • <span class="js-age">23</span> Tahun
+                            </p>
+                        </div>
+
+                        <div class="space-y-6 font-serif text-lg sm:text-xl text-blush-900/90 leading-relaxed text-center italic">
+                            <p>
+                                Di hari lahir kamu dulu,<br />
+                                mungkin tidak ada yang mengira<br />
+                                kalau senyummu kelak jadi hal paling hangat<br />
+                                untuk seseorang yang begitu sayang sama kamu hari ini.
+                            </p>
+
+                            <p>
+                                Selamat bertambah umur, sayang.<br />
+                                Terima kasih sudah terus bertahan dan berusaha,<br />
+                                tetap lembut hatinya,<br />
+                                dan selalu jadi tempat pulang paling nyaman buatku.
+                            </p>
+
+                            <p>
+                                Semoga doa-doa yang selama ini kamu simpan<br />
+                                satu per satu pelan-pelan terwujud.<br />
+                                Semoga langkahmu selalu ringan<br />
+                                dan hatimu selalu cukup lapang menghadapi apa pun.
+                            </p>
+
+                            <p>
+                                Di ulang tahunmu sekarang dan seterusnya,<br />
+                                izinkan aku tetap ada di sebelahmu.<br />
+                                Menjadi orang yang ikut merayakan<br />
+                                setiap hal baik yang datang ke hidupmu.
+                            </p>
+                        </div>
+
+                        <!-- Bingkai Foto Kecil Penutup Surat (SLOT #8) -->
+                        <div class="mt-8 pt-6 border-t border-blush-200/70 flex flex-col sm:flex-row items-center justify-between gap-5">
+                            <div class="floral-polaroid p-2 pb-3 rounded-xl shadow-soft border border-blush-200/80 w-36 shrink-0">
+                                <div class="photo-slot group relative w-full aspect-square rounded-lg overflow-hidden bg-gradient-to-br from-blush-100 to-blush-200/60 border border-dashed border-blush-300 flex flex-col items-center justify-center cursor-default" data-slot-id="slot-8">
+                                    <img src="pitcure/seseorang%20yang%20selalu%20memilihmu.png" alt="Foto Penutup Surat" class="slot-img hidden w-full h-full object-cover" />
+                                    <div class="slot-placeholder text-center p-2">
+                                        <span class="text-xl block">💌</span>
+                                        <span class="text-[10px] font-semibold text-blush-600">Foto #8</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="text-center sm:text-right">
+                                <p class="text-xs uppercase tracking-widest text-blush-500 mb-1">Dengan sepenuh hati,</p>
+                                <p class="font-script text-3xl text-blush-700">Seseorang yang selalu memilihmu ♡</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 BAB 6: KUE ULANG TAHUN INTERAKTIF & DOA PENUTUP
+            ================================================================== -->
+            <section id="bab-6" class="relative py-12 sm:py-24">
+                <div class="story-reveal flex flex-col items-center text-center mb-8 sm:mb-10 relative z-10 floral-heading-glow py-3 rounded-3xl">
+                    <span class="px-3.5 py-1 rounded-full bg-blush-100 border border-blush-300 text-blush-700 text-[11px] sm:text-xs font-semibold tracking-widest uppercase mb-2.5 sm:mb-3">
+                        Bab Keenam
+                    </span>
+                    <h2 class="font-serif text-2xl sm:text-5xl font-bold text-blush-900 leading-snug">
+                        Buat Permohonan &amp; Tiup Lilinnya
+                    </h2>
+                    <div class="w-14 sm:w-16 h-0.5 bg-blush-300 rounded-full mt-3 sm:mt-4"></div>
+                </div>
+
+                <!-- Kartu Kue Ulang Tahun Interaktif -->
+                <div class="story-reveal max-w-xl mx-auto floral-card backdrop-blur-md p-6 sm:p-10 rounded-3xl sm:rounded-[2rem] border border-blush-200 text-center relative z-10">
+                    <!-- Ilustrasi Kue Ulang Tahun Pink Pastel (Inline SVG) -->
+                    <div id="birthdayCakeTrigger" class="inline-block cursor-pointer select-none my-2 transition-transform hover:scale-105 active:scale-95" title="Tap untuk tiup lilin">
+                        <svg class="w-40 h-40 sm:w-60 sm:h-60 mx-auto drop-shadow-md" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Piring Kue -->
+                            <ellipse cx="120" cy="204" rx="92" ry="15" fill="#FCE1EC" stroke="#F49EC0" stroke-width="2"/>
+                            <ellipse cx="120" cy="200" rx="78" ry="10" fill="#FFFFFF"/>
+
+                            <!-- Badan Kue Bawah -->
+                            <rect x="48" y="138" width="144" height="60" rx="16" fill="#F9C6DA" stroke="#E873A2" stroke-width="2"/>
+                            <!-- Krim Lapisan Bawah -->
+                            <path d="M48 154C58 164 68 164 78 154C88 164 98 164 108 154C118 164 128 164 138 154C148 164 158 164 168 154C178 164 185 162 192 154V146C192 141 188 138 182 138H58C52 138 48 141 48 146V154Z" fill="#FFF8FA"/>
+
+                            <!-- Badan Kue Atas -->
+                            <rect x="68" y="92" width="104" height="48" rx="14" fill="#FCE1EC" stroke="#E873A2" stroke-width="2"/>
+                            <!-- Krim Lapisan Atas -->
+                            <path d="M68 106C76 115 84 115 92 106C100 115 108 115 116 106C124 115 132 115 140 106C148 115 156 115 164 106C168 110 170 110 172 106V100C172 95 168 92 162 92H78C72 92 68 95 68 100V106Z" fill="#FFFFFF"/>
+
+                            <!-- Dekorasi Stroberi & Mutiara Pastel -->
+                            <circle cx="80" cy="172" r="4" fill="#E873A2"/>
+                            <circle cx="120" cy="176" r="4.5" fill="#D15085"/>
+                            <circle cx="160" cy="172" r="4" fill="#E873A2"/>
+                            <circle cx="100" cy="122" r="3.5" fill="#F49EC0"/>
+                            <circle cx="140" cy="122" r="3.5" fill="#F49EC0"/>
+
+                            <!-- Lilin Kiri -->
+                            <rect x="92" y="58" width="10" height="34" rx="4" fill="#FFF0F5" stroke="#E873A2" stroke-width="1.8"/>
+                            <line x1="97" y1="53" x2="97" y2="58" stroke="#AD3869" stroke-width="2" stroke-linecap="round"/>
+                            <path class="candle-flame" d="M97 34C103 42 103 50 97 53C91 50 91 42 97 34Z" fill="#FBBF24"/>
+                            <path class="candle-flame" d="M97 41C100 45 100 50 97 52C94 50 94 45 97 41Z" fill="#FEF08A"/>
+
+                            <!-- Lilin Tengah -->
+                            <rect x="115" y="50" width="10" height="42" rx="4" fill="#F49EC0" stroke="#D15085" stroke-width="1.8"/>
+                            <line x1="120" y1="45" x2="120" y2="50" stroke="#AD3869" stroke-width="2" stroke-linecap="round"/>
+                            <path class="candle-flame" d="M120 25C126.5 34 126.5 42 120 45C113.5 42 113.5 34 120 25Z" fill="#F59E0B"/>
+                            <path class="candle-flame" d="M120 33C123 37 123 42 120 44C117 42 117 37 120 33Z" fill="#FEF08A"/>
+
+                            <!-- Lilin Kanan -->
+                            <rect x="138" y="58" width="10" height="34" rx="4" fill="#FFF0F5" stroke="#E873A2" stroke-width="1.8"/>
+                            <line x1="143" y1="53" x2="143" y2="58" stroke="#AD3869" stroke-width="2" stroke-linecap="round"/>
+                            <path class="candle-flame" d="M143 34C149 42 149 50 143 53C137 50 137 42 143 34Z" fill="#FBBF24"/>
+                            <path class="candle-flame" d="M143 41C146 45 146 50 143 52C140 50 140 45 143 41Z" fill="#FEF08A"/>
+                        </svg>
+                    </div>
+
+                    <p id="cakePromptText" class="text-sm sm:text-base text-blush-800/85 mb-5">
+                        Tutup matamu sebentar, sebutin harapan terbaikmu untuk usia ke-<span class="font-semibold js-age">23</span>, lalu tiup lilinnya ya.
+                    </p>
+
+                    <button id="blowCandleBtn" type="button"
+                        class="min-h-[48px] px-7 py-3 rounded-full bg-gradient-to-r from-blush-500 to-blush-600 text-white font-semibold text-sm sm:text-base shadow-lg hover:brightness-105 active:scale-95 transition cursor-pointer">
+                        🕯️ Tiup Lilin &amp; Buat Permohonan
+                    </button>
+
+                    <!-- Pesan Penutup Setelah Lilin Ditiup -->
+                    <div id="wishGrantedBox" class="hidden mt-6 p-5 rounded-2xl bg-blush-50/95 border border-blush-200 transition-all">
+                        <p class="font-script text-3xl text-blush-600 mb-2">Yeay! Happy 23rd Birthday! 🎉</p>
+                        <p class="text-sm text-blush-800 leading-relaxed">
+                            Selamat ulang tahun ke-<span class="font-semibold js-age">23</span>, <span class="font-semibold js-partner-name">My Kuchu Puchu</span>. Semoga semua harapan yang barusan kamu doakan terkabul satu per satu. Aku selalu sayang kamu. 🤍🌸
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =====================================================================
+             FOOTER (DENGAN RUANG BAWAH EKSTRA AGAR TIDAK TERTUTUP BAR MUSIK DI HP)
+        ====================================================================== -->
+        <footer class="relative z-10 text-center pt-10 pb-28 sm:pb-24 px-5 border-t border-blush-200/70 bg-white/45 backdrop-blur-sm">
+            <p class="font-script text-3xl text-blush-600 mb-1">Forever &amp; Always</p>
+            <p class="text-xs sm:text-sm text-blush-700/80">
+                Dibuat dengan sepenuh hati untuk ulang tahun ke-<span class="js-age">23</span> <span class="font-semibold js-partner-name">My Kuchu Puchu</span>
+            </p>
+        </footer>
+    </main>
+
+    <!-- =========================================================================
+         BILAH KONTROL MENGAMBANG DI BAWAH (MUSIK & ATUR CERITA)
+    ========================================================================== -->
+    <div class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 flex items-center gap-2 bg-white/90 backdrop-blur-md border border-blush-200/90 px-2 py-1 sm:px-3 sm:py-2 rounded-full shadow-polaroid max-w-[92vw]">
+        <button id="toggleMusicBtn" type="button"
+            class="min-h-[34px] sm:min-h-[40px] px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-blush-100 hover:bg-blush-200/80 text-blush-800 text-xs sm:text-sm font-semibold flex items-center gap-1.5 sm:gap-2 transition active:scale-95 cursor-pointer whitespace-nowrap">
+            <span id="musicIcon">♪</span>
+            <span id="musicLabel">Putar Musik</span>
+        </button>
+
+
+    </div>
+
+    <!-- =========================================================================
+         MODAL PENGATURAN PERSONALISASI & LAGU (RAMAH LAYAR & KEYBOARD HP)
+    ========================================================================== -->
+    <div id="settingsModal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-blush-900/45 backdrop-blur-sm">
+        <div class="w-full max-w-md max-h-[88svh] overflow-y-auto bg-white rounded-3xl border border-blush-200 shadow-2xl p-5 sm:p-6">
+            <div class="flex items-center justify-between pb-3 border-b border-blush-100">
+                <div>
+                    <h3 class="font-serif text-2xl font-bold text-blush-900">Atur Cerita &amp; Hadiah</h3>
+                    <p class="text-xs text-blush-500">Sesuaikan nama, lagu, atau aktifkan Mode Hadiah</p>
+                </div>
+                <button id="closeSettingsBtn" type="button" aria-label="Tutup Pengaturan"
+                    class="w-10 h-10 rounded-full bg-blush-50 hover:bg-blush-100 text-blush-700 flex items-center justify-center text-lg font-bold cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="space-y-4 mt-4">
+                <!-- Nama Pasangan -->
+                <div>
+                    <label for="inputPartnerName" class="block text-xs font-semibold text-blush-700 mb-1">Nama Pasangan</label>
+                    <input id="inputPartnerName" type="text" value="My Kuchu Puchu"
+                        class="w-full rounded-xl border border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-blush-900 focus:outline-none focus:ring-2 focus:ring-blush-400" />
+                </div>
+
+                <!-- Usia & Tanggal -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="inputAge" class="block text-xs font-semibold text-blush-700 mb-1">Usia Ke-</label>
+                        <input id="inputAge" type="number" min="1" max="120" value="23"
+                            class="w-full rounded-xl border border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-blush-900 focus:outline-none focus:ring-2 focus:ring-blush-400" />
+                    </div>
+                    <div>
+                        <label for="inputBirthdayDate" class="block text-xs font-semibold text-blush-700 mb-1">Label Tanggal</label>
+                        <input id="inputBirthdayDate" type="text" value="Hari Istimewamu"
+                            class="w-full rounded-xl border border-blush-200 bg-blush-50/40 px-3.5 py-2.5 text-blush-900 focus:outline-none focus:ring-2 focus:ring-blush-400" />
+                    </div>
+                </div>
+
+                <!-- Pilihan File Lagu Kustom dari HP -->
+                <div class="p-3.5 rounded-2xl bg-blush-50/80 border border-blush-200/80">
+                    <p class="text-xs font-semibold text-blush-800 mb-1">Lagu Latar (Opsional)</p>
+                    <p id="currentAudioInfo" class="text-[11px] text-blush-600 mb-2.5">Aktif: Melodi Kotak Musik Ulang Tahun (Bawaan)</p>
+                    <input id="audioFileInput" type="file" accept="audio/*" class="hidden" />
+                    <div class="flex flex-wrap gap-2">
+                        <button id="chooseAudioBtn" type="button"
+                            class="flex-1 min-h-[40px] px-3 py-2 rounded-xl bg-white border border-blush-300 text-blush-700 text-xs font-semibold hover:bg-blush-100 transition cursor-pointer">
+                            🎵 Pilih Lagu (MP3) dari HP
+                        </button>
+                        <button id="clearAudioBtn" type="button"
+                            class="hidden min-h-[40px] px-3 py-2 rounded-xl bg-blush-200/70 text-blush-800 text-xs font-semibold hover:bg-blush-200 transition cursor-pointer">
+                            Reset Lagu
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mode Hadiah -->
+                <label class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-blush-50/80 border border-blush-200/80 cursor-pointer">
+                    <div>
+                        <p class="text-xs font-semibold text-blush-900">Mode Hadiah (Sembunyikan Tombol Edit)</p>
+                        <p class="text-[11px] text-blush-600">Aktifkan saat website ini sudah siap diperlihatkan kepadanya.</p>
+                    </div>
+                    <input id="toggleGiftMode" type="checkbox" class="w-5 h-5 accent-blush-600 rounded cursor-pointer shrink-0" />
+                </label>
+
+                <!-- Tombol Simpan -->
+                <button id="saveSettingsBtn" type="button"
+                    class="w-full min-h-[46px] rounded-full bg-gradient-to-r from-blush-500 to-blush-600 text-white font-semibold text-sm shadow-md hover:brightness-105 active:scale-[0.98] transition cursor-pointer">
+                    Simpan Perubahan
+                </button>
+
+                <!-- Reset Semua Foto (Konfirmasi 2-Langkah Tanpa alert/confirm) -->
+                <div class="pt-2 border-t border-blush-100 text-center">
+                    <button id="resetPhotosBtn" type="button"
+                        class="text-xs text-blush-500 hover:text-blush-700 underline cursor-pointer py-1">
+                        Hapus Semua Foto yang Diunggah
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         NOTIFIKASI TOAST (PENGGANTI ALERT)
+    ========================================================================== -->
+    <div id="toastBox" class="fixed top-5 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+        <div id="toastMessage" class="px-5 py-2.5 rounded-full bg-blush-900/90 text-white text-xs sm:text-sm font-medium shadow-lg backdrop-blur-md whitespace-nowrap">
+            Notifikasi
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         LOGIKA JAVASCRIPT UTAMA (SELF-CONTAINED, INDEXEDDB, SWIPE CARDS, SAKURA)
+    ========================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* -----------------------------------------------------------------
+               1. KONFIGURASI DATA KARTU UCAPAN SWIPEABLE (SIAP INPUT MANUAL)
+               Anda dapat mengisi manualSrc: 'foto1.jpg' langsung di sini, atau
+               cukup tap bingkai foto di halaman web untuk memilih dari HP.
+            ------------------------------------------------------------------ */
+            const WISH_CARDS_DATA = [
+                {
+                    id: 'wish-card-1',
+                    tag: 'Ucapan #01',
+                    icon: '🌸',
+                    title: 'Selamat Ulang Tahun ke-23',
+                    message: 'Semoga di umur baru ini hatimu makin tenang, urusanmu dipermudah, dan senyummu tetap terjaga.',
+                    manualSrc: 'pitcure/momen%20%231.jpeg'
+                },
+                {
+                    id: 'wish-card-2',
+                    tag: 'Ucapan #02',
+                    icon: '🎀',
+                    title: 'Terima Kasih Sudah Hadir',
+                    message: 'Kehadiranmu bikin banyak hal sederhana di hidupku terasa jauh lebih hangat.',
+                    manualSrc: 'pitcure/momen%20%232.jpeg'
+                },
+                {
+                    id: 'wish-card-3',
+                    tag: 'Ucapan #03',
+                    icon: '🌷',
+                    title: 'Untuk Semua Mimpimu',
+                    message: 'Kejar semua hal baik yang lagi kamu perjuangkan. Aku selalu ada di sini buat dukung kamu.',
+                    manualSrc: 'pitcure/momen%20%233.jpg',
+                    imgPosition: '50% 85%'
+                },
+                {
+                    id: 'wish-card-4',
+                    tag: 'Ucapan #04',
+                    icon: '✨',
+                    title: 'Tetap Jadi Dirimu Sendiri',
+                    message: 'Kamu tidak perlu jadi orang lain supaya dicintai. Jadi dirimu sendiri saja sudah bikin aku sayang setiap hari.',
+                    manualSrc: 'pitcure/momen%20%234.jpg',
+                    imgPosition: '50% 82%'
+                },
+                {
+                    id: 'wish-card-5',
+                    tag: 'Ucapan #05',
+                    icon: '🍰',
+                    title: 'Lebih Banyak Tawa Bersama',
+                    message: 'Tahun ini kita bikin lebih banyak momen lagi ya. Jalan sore, makan enak, dan foto-foto bareng lagi.',
+                    manualSrc: 'pitcure/momen%20%235.jpeg'
+                },
+                {
+                    id: 'wish-card-6',
+                    tag: 'Ucapan #06',
+                    icon: '🤍',
+                    title: 'Saat Hari Terasa Berat',
+                    message: 'Kalau suatu hari lagi berat dan melelahkan, ingat kamu selalu punya tempat buat cerita dan bersandar.',
+                    manualSrc: 'pitcure/moment%20%236.webp'
+                },
+                {
+                    id: 'wish-card-7',
+                    tag: 'Ucapan #07',
+                    icon: '💐',
+                    title: 'Doa Terbaik Untukmu',
+                    message: 'Semoga kamu selalu sehat, dilapangkan rezekinya, dan dikelilingi hal-hal yang bikin bahagia.',
+                    manualSrc: 'pitcure/momen%20%237.JPG',
+                    imgPosition: '50% 82%'
+                },
+                {
+                    id: 'wish-card-8',
+                    tag: 'Ucapan #08',
+                    icon: '💌',
+                    title: 'Aku Selalu Memilihmu',
+                    message: 'Di usia ke-23 ini dan tahun-tahun ke depan, semoga kita tetap saling menggenggam erat. I love you, My Kuchu Puchu.',
+                    manualSrc: 'pitcure/momen%20%238.webp',
+                    imgPosition: '50% 50%',
+                    imgFit: 'object-contain'
+                }
+            ];
+
+            /* -----------------------------------------------------------------
+               2. STATE APLIKASI & PENYIMPANAN INDEXEDDB (UNTUK FOTO & LAGU)
+            ------------------------------------------------------------------ */
+            const STORAGE_KEY = 'birthday_story_publish_v5';
+            const DB_NAME = 'BirthdayStoryMediaDB';
+            const DB_STORE = 'mediaItems';
+
+            const state = {
+                partnerName: 'My Kuchu Puchu',
+                age: 23,
+                birthdayDate: 'Hari Istimewamu',
+                volume: 0.7,
+                giftMode: true,
+                customAudioName: '',
+                photos: {},
+                activeSlotId: null,
+                currentWishIndex: 0,
+                isMusicPlaying: false,
+                candleBlown: false,
+                resetConfirmArmed: false
+            };
+
+            let dbInstance = null;
+            let customAudioObjectUrl = null;
+            let toneSynth = null;
+            let toneLoopId = null;
+            let toastTimer = null;
+
+            function showToast(message) {
+                const box = document.getElementById('toastBox');
+                const msgEl = document.getElementById('toastMessage');
+                if (!box || !msgEl) return;
+                msgEl.textContent = message;
+                box.classList.remove('opacity-0', '-translate-y-3');
+                box.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    box.classList.add('opacity-0', '-translate-y-3');
+                    box.classList.remove('opacity-100', 'translate-y-0');
+                }, 2800);
+            }
+
+            function openMediaDB() {
+                return new Promise((resolve) => {
+                    if (dbInstance) return resolve(dbInstance);
+                    if (!window.indexedDB) return resolve(null);
+                    try {
+                        const req = indexedDB.open(DB_NAME, 1);
+                        req.onupgradeneeded = (e) => {
+                            const db = e.target.result;
+                            if (!db.objectStoreNames.contains(DB_STORE)) {
+                                db.createObjectStore(DB_STORE);
+                            }
+                        };
+                        req.onsuccess = (e) => {
+                            dbInstance = e.target.result;
+                            resolve(dbInstance);
+                        };
+                        req.onerror = () => resolve(null);
+                    } catch (err) {
+                        resolve(null);
+                    }
+                });
+            }
+
+            async function dbPut(key, value) {
+                const db = await openMediaDB();
+                if (!db) return;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(DB_STORE, 'readwrite');
+                        tx.objectStore(DB_STORE).put(value, key);
+                        tx.oncomplete = () => resolve(true);
+                        tx.onerror = () => resolve(false);
+                    } catch (err) {
+                        resolve(false);
+                    }
+                });
+            }
+
+            async function dbGetAll() {
+                const db = await openMediaDB();
+                if (!db) return {};
+                return new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(DB_STORE, 'readonly');
+                        const store = tx.objectStore(DB_STORE);
+                        const result = {};
+                        const cursorReq = store.openCursor();
+                        cursorReq.onsuccess = (e) => {
+                            const cursor = e.target.result;
+                            if (cursor) {
+                                result[cursor.key] = cursor.value;
+                                cursor.continue();
+                            } else {
+                                resolve(result);
+                            }
+                        };
+                        cursorReq.onerror = () => resolve({});
+                    } catch (err) {
+                        resolve({});
+                    }
+                });
+            }
+
+            async function dbDelete(key) {
+                const db = await openMediaDB();
+                if (!db) return;
+                return new Promise((resolve) => {
+                    try {
+                        const tx = db.transaction(DB_STORE, 'readwrite');
+                        tx.objectStore(DB_STORE).delete(key);
+                        tx.oncomplete = () => resolve(true);
+                        tx.onerror = () => resolve(false);
+                    } catch (err) {
+                        resolve(false);
+                    }
+                });
+            }
+
+            function saveMetaState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                        partnerName: state.partnerName,
+                        age: state.age,
+                        birthdayDate: state.birthdayDate,
+                        giftMode: state.giftMode,
+                        customAudioName: state.customAudioName
+                    }));
+                } catch (err) {
+                    // Abaikan jika storage terbatas
+                }
+            }
+
+            function applyTextPersonalization() {
+                document.querySelectorAll('.js-partner-name').forEach((el) => {
+                    el.textContent = state.partnerName;
+                });
+                document.querySelectorAll('.js-age').forEach((el) => {
+                    el.textContent = String(state.age);
+                });
+                document.querySelectorAll('.js-birthday-date').forEach((el) => {
+                    el.textContent = state.birthdayDate;
+                });
+                document.title = `Selamat Ulang Tahun ke-${state.age}, ${state.partnerName}`;
+                document.body.classList.toggle('gift-mode', Boolean(state.giftMode));
+
+                const inputName = document.getElementById('inputPartnerName');
+                const inputAge = document.getElementById('inputAge');
+                const inputDate = document.getElementById('inputBirthdayDate');
+                const toggleGift = document.getElementById('toggleGiftMode');
+                if (inputName) inputName.value = state.partnerName;
+                if (inputAge) inputAge.value = state.age;
+                if (inputDate) inputDate.value = state.birthdayDate;
+                if (toggleGift) toggleGift.checked = state.giftMode;
+            }
+
+            /* -----------------------------------------------------------------
+               3. UPLOAD & KOMPRESI FOTO MANUAL (RINGAN UNTUK HP)
+            ------------------------------------------------------------------ */
+            function compressImageFile(file, maxDimension = 1200, quality = 0.84) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+                        img.onload = () => {
+                            let { width, height } = img;
+                            if (width > maxDimension || height > maxDimension) {
+                                if (width > height) {
+                                    height = Math.round((height * maxDimension) / width);
+                                    width = maxDimension;
+                                } else {
+                                    width = Math.round((width * maxDimension) / height);
+                                    height = maxDimension;
+                                }
+                            }
+                            const canvas = document.createElement('canvas');
+                            canvas.width = width;
+                            canvas.height = height;
+                            const ctx = canvas.getContext('2d');
+                            ctx.drawImage(img, 0, 0, width, height);
+                            resolve(canvas.toDataURL('image/jpeg', quality));
+                        };
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            function renderSlotElement(slotEl) {
+                const slotId = slotEl.getAttribute('data-slot-id');
+                if (!slotId) return;
+                const imgEl = slotEl.querySelector('.slot-img');
+                const placeholder = slotEl.querySelector('.slot-placeholder');
+                const changeOverlay = slotEl.querySelector('.slot-change-overlay');
+                if (!imgEl) return;
+
+                const manualSrc = imgEl.getAttribute('data-manual-src') || imgEl.getAttribute('src') || '';
+                const finalSrc = state.photos[slotId] || (manualSrc.trim() ? manualSrc.trim() : '');
+
+                if (finalSrc) {
+                    imgEl.src = finalSrc;
+                    imgEl.classList.remove('hidden');
+                    if (placeholder) placeholder.classList.add('hidden');
+                    if (changeOverlay) changeOverlay.classList.remove('hidden');
+                    slotEl.classList.remove('border-2', 'border-dashed', 'border-blush-300');
+                } else {
+                    imgEl.removeAttribute('src');
+                    imgEl.classList.add('hidden');
+                    if (placeholder) placeholder.classList.remove('hidden');
+                    if (changeOverlay) changeOverlay.classList.add('hidden');
+                    slotEl.classList.add('border-2', 'border-dashed', 'border-blush-300');
+                }
+            }
+
+            function renderAllStaticPhotoSlots() {
+                document.querySelectorAll('.photo-slot:not(.wish-photo-trigger)').forEach((slotEl) => {
+                    renderSlotElement(slotEl);
+                });
+            }
+
+            function triggerPhotoPickerForSlot(slotId) {
+                if (state.giftMode) return;
+                const fileInput = document.getElementById('photoFileInput');
+                if (!fileInput) return;
+                state.activeSlotId = slotId;
+                fileInput.value = '';
+                fileInput.click();
+            }
+
+            function initPhotoUploader() {
+                const fileInput = document.getElementById('photoFileInput');
+                if (!fileInput) return;
+
+                // Delegasi klik pada seluruh bingkai foto statis
+                document.addEventListener('click', (e) => {
+                    const slotEl = e.target.closest('.photo-slot');
+                    if (!slotEl || slotEl.classList.contains('wish-photo-trigger')) return;
+                    if (state.giftMode) return;
+                    const slotId = slotEl.getAttribute('data-slot-id');
+                    if (slotId) triggerPhotoPickerForSlot(slotId);
+                });
+
+                fileInput.addEventListener('change', async (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file || !state.activeSlotId) return;
+                    try {
+                        const compressedDataUrl = await compressImageFile(file);
+                        state.photos[state.activeSlotId] = compressedDataUrl;
+                        await dbPut('photo:' + state.activeSlotId, compressedDataUrl);
+
+                        if (state.activeSlotId.startsWith('wish-card-')) {
+                            renderWishCardDeck();
+                        } else {
+                            renderAllStaticPhotoSlots();
+                        }
+                        showToast('Foto kenangan berhasil dipasang ♡');
+                    } catch (err) {
+                        showToast('Gagal memuat foto, coba pilih foto lain.');
+                    } finally {
+                        state.activeSlotId = null;
+                    }
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               4. KARTU UCAPAN & FOTO SWIPEABLE (GESER KIRI / KANAN DI HP)
+            ------------------------------------------------------------------ */
+            let renderWishCardDeck = () => {};
+
+            function initSwipeableWishCards() {
+                const deck = document.getElementById('wishCardDeck');
+                const counterEl = document.getElementById('wishCardCounter');
+                const prevBtn = document.getElementById('prevWishCardBtn');
+                const nextBtn = document.getElementById('nextWishCardBtn');
+                if (!deck) return;
+
+                const total = WISH_CARDS_DATA.length;
+                let isAnimating = false;
+
+                // State gestur tunggal pada deck agar tidak menumpuk listener di window
+                let activeTopCard = null;
+                let activeCardItem = null;
+                let startX = 0;
+                let startY = 0;
+                let deltaX = 0;
+                let deltaY = 0;
+                let isPointerDown = false;
+                let isHorizontalLock = false;
+                let moved = false;
+
+                function swipeTopCardOut(direction) {
+                    const topCard = deck.querySelector('.wish-card[data-stack-pos="0"]');
+                    if (!topCard || isAnimating) return;
+                    isAnimating = true;
+                    topCard.classList.remove('is-dragging');
+                    const exitX = direction === 'right' ? Math.min(window.innerWidth * 0.85, 360) : -Math.min(window.innerWidth * 0.85, 360);
+                    const exitRot = direction === 'right' ? 14 : -14;
+                    topCard.style.transform = `translate3d(${exitX}px, 18px, 0) rotate(${exitRot}deg)`;
+                    topCard.style.opacity = '0';
+
+                    setTimeout(() => {
+                        isAnimating = false;
+                        if (direction === 'right') {
+                            state.currentWishIndex = (state.currentWishIndex - 1 + total) % total;
+                        } else {
+                            state.currentWishIndex = (state.currentWishIndex + 1) % total;
+                        }
+                        renderDeck();
+                    }, 250);
+                }
+
+                function handleGestureStart(clientX, clientY, targetEl) {
+                    if (isAnimating) return;
+                    const topCard = deck.querySelector('.wish-card[data-stack-pos="0"]');
+                    if (!topCard || !topCard.contains(targetEl)) return;
+                    activeTopCard = topCard;
+                    activeCardItem = WISH_CARDS_DATA[state.currentWishIndex];
+                    isPointerDown = true;
+                    isHorizontalLock = false;
+                    moved = false;
+                    startX = clientX;
+                    startY = clientY;
+                    deltaX = 0;
+                    deltaY = 0;
+                }
+
+                function handleGestureMove(clientX, clientY, ev) {
+                    if (!isPointerDown || !activeTopCard) return;
+                    deltaX = clientX - startX;
+                    deltaY = clientY - startY;
+
+                    if (!isHorizontalLock && (Math.abs(deltaX) > 10 || Math.abs(deltaY) > 10)) {
+                        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+                            isHorizontalLock = true;
+                            activeTopCard.classList.add('is-dragging');
+                        } else {
+                            // Biarkan scroll vertikal HP berjalan normal tanpa macet
+                            isPointerDown = false;
+                            activeTopCard = null;
+                            return;
+                        }
+                    }
+
+                    if (isHorizontalLock) {
+                        moved = true;
+                        if (ev && ev.cancelable) ev.preventDefault();
+                        const rot = deltaX * 0.045;
+                        activeTopCard.style.transform = `translate3d(${deltaX}px, ${Math.abs(deltaX) * 0.05}px, 0) rotate(${rot}deg)`;
+                    }
+                }
+
+                function handleGestureEnd(targetEl) {
+                    if (!isPointerDown || !activeTopCard) return;
+                    const cardEl = activeTopCard;
+                    const item = activeCardItem;
+                    isPointerDown = false;
+                    activeTopCard = null;
+                    cardEl.classList.remove('is-dragging');
+
+                    if (moved && Math.abs(deltaX) > 65) {
+                        swipeTopCardOut(deltaX > 0 ? 'right' : 'left');
+                        return;
+                    }
+
+                    // Kembalikan kartu ke tengah jika geseran terlalu pendek
+                    cardEl.style.transform = '';
+
+                    // Jika hanya tap ringan pada bingkai foto, buka pemilih foto
+                    if (!moved && item && targetEl && targetEl.closest('.wish-photo-trigger') && !state.giftMode) {
+                        triggerPhotoPickerForSlot(item.id);
+                    }
+                }
+
+                // Pasang event listener sekali saja pada deck & window
+                deck.addEventListener('mousedown', (e) => handleGestureStart(e.clientX, e.clientY, e.target));
+                window.addEventListener('mousemove', (e) => {
+                    if (isPointerDown) handleGestureMove(e.clientX, e.clientY, e);
+                });
+                window.addEventListener('mouseup', (e) => {
+                    if (isPointerDown) handleGestureEnd(e.target);
+                });
+
+                deck.addEventListener('touchstart', (e) => {
+                    if (e.touches.length !== 1) return;
+                    handleGestureStart(e.touches[0].clientX, e.touches[0].clientY, e.target);
+                }, { passive: true });
+
+                deck.addEventListener('touchmove', (e) => {
+                    if (!isPointerDown || e.touches.length !== 1) return;
+                    handleGestureMove(e.touches[0].clientX, e.touches[0].clientY, e);
+                }, { passive: false });
+
+                deck.addEventListener('touchend', (e) => {
+                    handleGestureEnd(e.target);
+                });
+
+                function renderDeck() {
+                    deck.innerHTML = '';
+                    const visibleLayers = Math.min(3, total);
+
+                    for (let offset = visibleLayers - 1; offset >= 0; offset--) {
+                        const cardIndex = (state.currentWishIndex + offset) % total;
+                        const item = WISH_CARDS_DATA[cardIndex];
+                        const imgSrc = state.photos[item.id] || item.manualSrc || '';
+
+                        const cardEl = document.createElement('article');
+                        cardEl.className = 'wish-card floral-card rounded-3xl border border-blush-200/90 shadow-polaroid p-3 sm:p-3.5 flex flex-col overflow-hidden';
+                        cardEl.setAttribute('data-stack-pos', String(offset));
+                        cardEl.setAttribute('data-card-index', String(cardIndex));
+
+                        cardEl.innerHTML = `
+                            <!-- Ornamen Bunga Sakura Minimalis Halus di Sudut Kartu -->
+                            <div class="floral-bg-ornament" aria-hidden="true">
+                                <svg class="absolute -bottom-3 -right-3 w-28 h-28 opacity-[0.22]" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M172 165C136 144 106 118 82 78" stroke="#E873A2" stroke-width="1.4" stroke-linecap="round" stroke-opacity="0.5"/>
+                                    <g transform="translate(88 86)">
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#FCE1EC" transform="rotate(72)"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(144)"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#FCE1EC" transform="rotate(216)"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(288)"/>
+                                        <circle cx="0" cy="0" r="2.6" fill="#E873A2" fill-opacity="0.7"/>
+                                    </g>
+                                    <g transform="translate(136 136) scale(0.7)">
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F49EC0" fill-opacity="0.65"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(72)"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F49EC0" fill-opacity="0.65" transform="rotate(144)"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(216)"/>
+                                        <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F49EC0" fill-opacity="0.65" transform="rotate(288)"/>
+                                        <circle cx="0" cy="0" r="2.4" fill="#D15085" fill-opacity="0.65"/>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <div class="relative z-10 flex flex-col h-full gap-2.5">
+                                <!-- Bingkai Foto di Atas Kartu (Proporsional untuk HP) -->
+                                <div class="photo-slot wish-photo-trigger group relative w-full h-[155px] sm:h-[210px] rounded-2xl overflow-hidden bg-gradient-to-br from-blush-100 via-cream-100 to-blush-200/70 ${imgSrc ? '' : 'border-2 border-dashed border-blush-300'} flex flex-col items-center justify-center cursor-default transition hover:border-blush-500 shrink-0 shadow-sm"
+                                     data-slot-id="${item.id}">
+                                    <img src="${imgSrc}" data-manual-src="${item.manualSrc || ''}" alt="${item.title}" class="slot-img ${imgSrc ? '' : 'hidden'} w-full h-full ${item.imgFit || 'object-cover'} pointer-events-none select-none" style="object-position: ${item.imgPosition || '50% 50%'};" draggable="false" />
+                                    <div class="slot-placeholder ${imgSrc ? 'hidden' : ''} flex flex-col items-center justify-center text-center p-3">
+                                        <span class="text-2xl mb-1">${item.icon}</span>
+                                        <p class="font-serif text-sm sm:text-base font-semibold text-blush-800">Foto Momen #${cardIndex + 1}</p>
+                                        <p class="text-[10px] sm:text-[11px] text-blush-600/80 mt-0.5">Tap untuk pasang foto kita</p>
+                                    </div>
+                                </div>
+
+                                <!-- Isi Kartu Ucapan yang Rapi & Nyaman Dibaca di HP -->
+                                <div class="p-3 rounded-2xl bg-white/80 backdrop-blur-[2px] border border-blush-100/90 flex-1 min-h-0 flex flex-col justify-between text-left overflow-hidden">
+                                    <div class="min-h-0">
+                                        <div class="flex items-center justify-between gap-2 mb-0.5">
+                                            <span class="text-[10px] font-semibold uppercase tracking-widest text-blush-500">${item.tag}</span>
+                                            <span class="text-xs">${item.icon}</span>
+                                        </div>
+                                        <h3 class="font-serif text-lg sm:text-xl font-bold text-blush-900 leading-snug mb-1">${item.title}</h3>
+                                        <p class="text-[11.5px] sm:text-xs text-blush-800/85 leading-relaxed">${item.message}</p>
+                                    </div>
+                                    <div class="pt-1.5 mt-1.5 border-t border-blush-200/60 flex items-center justify-between text-[10px] text-blush-400 shrink-0">
+                                        <span class="font-script text-sm sm:text-base text-blush-500 leading-none">Untukmu selalu ♡</span>
+                                        <span>#${String(cardIndex + 1).padStart(2, '0')}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+
+                        deck.appendChild(cardEl);
+                    }
+
+                    if (counterEl) {
+                        counterEl.textContent = `Kartu ${state.currentWishIndex + 1} / ${total}`;
+                    }
+                }
+
+                renderWishCardDeck = renderDeck;
+
+                if (prevBtn) prevBtn.addEventListener('click', () => swipeTopCardOut('right'));
+                if (nextBtn) nextBtn.addEventListener('click', () => swipeTopCardOut('left'));
+
+                renderDeck();
+            }
+
+            /* -----------------------------------------------------------------
+               5. MUSIK LATAR (LAGU KUSTOM / KOTAK MUSIK TONE.JS) & LAYAR START
+            ------------------------------------------------------------------ */
+            function hasCustomAudioTrack() {
+                const audioEl = document.getElementById('customBgAudio');
+                if (!audioEl) return false;
+                const srcAttr = (audioEl.getAttribute('src') || '').trim();
+                return Boolean(srcAttr || customAudioObjectUrl);
+            }
+
+            function updateMusicButtonUI() {
+                const icon = document.getElementById('musicIcon');
+                const label = document.getElementById('musicLabel');
+                if (!icon || !label) return;
+                if (state.isMusicPlaying) {
+                    icon.textContent = '♫';
+                    label.textContent = 'Jeda Musik';
+                } else {
+                    icon.textContent = '♪';
+                    label.textContent = 'Putar Musik';
+                }
+            }
+
+            function updateAudioSettingsUI() {
+                const info = document.getElementById('currentAudioInfo');
+                const clearBtn = document.getElementById('clearAudioBtn');
+                if (!info) return;
+                if (state.customAudioName) {
+                    info.textContent = `Aktif: ${state.customAudioName}`;
+                    if (clearBtn) clearBtn.classList.remove('hidden');
+                } else if (hasCustomAudioTrack()) {
+                    info.textContent = 'Aktif: Lagu kustom dari kode HTML';
+                    if (clearBtn) clearBtn.classList.add('hidden');
+                } else {
+                    info.textContent = 'Aktif: Melodi Kotak Musik Ulang Tahun (Bawaan)';
+                    if (clearBtn) clearBtn.classList.add('hidden');
+                }
+            }
+
+            function stopMusicBox() {
+                if (toneLoopId !== null) {
+                    clearInterval(toneLoopId);
+                    toneLoopId = null;
+                }
+            }
+
+            async function startMusicBoxMelody() {
+                if (typeof Tone === 'undefined') return;
+                try {
+                    await Tone.start();
+                    if (!toneSynth) {
+                        const reverb = new Tone.Reverb({ decay: 2.6, wet: 0.32 }).toDestination();
+                        toneSynth = new Tone.PolySynth(Tone.Synth, {
+                            oscillator: { type: 'triangle' },
+                            envelope: { attack: 0.02, decay: 0.45, sustain: 0.12, release: 1.1 }
+                        }).connect(reverb);
+                        toneSynth.volume.value = -10;
+                    }
+
+                    // Melodi lembut "Happy Birthday" dengan iringan akor kotak musik pastel
+                    const melody = [
+                        { note: 'C4', dur: 0.35, chord: ['F3', 'A3'] },
+                        { note: 'C4', dur: 0.2 },
+                        { note: 'D4', dur: 0.55, chord: ['C3', 'G3'] },
+                        { note: 'C4', dur: 0.55 },
+                        { note: 'F4', dur: 0.55, chord: ['F3', 'A3', 'C4'] },
+                        { note: 'E4', dur: 1.0, chord: ['C3', 'G3', 'B3'] },
+
+                        { note: 'C4', dur: 0.35, chord: ['C3', 'G3'] },
+                        { note: 'C4', dur: 0.2 },
+                        { note: 'D4', dur: 0.55 },
+                        { note: 'C4', dur: 0.55 },
+                        { note: 'G4', dur: 0.55, chord: ['C3', 'E3', 'G3'] },
+                        { note: 'F4', dur: 1.0, chord: ['F3', 'A3', 'C4'] },
+
+                        { note: 'C4', dur: 0.35, chord: ['F3', 'A3'] },
+                        { note: 'C4', dur: 0.2 },
+                        { note: 'C5', dur: 0.55, chord: ['F3', 'A3', 'C4'] },
+                        { note: 'A4', dur: 0.55 },
+                        { note: 'F4', dur: 0.55, chord: ['Bb3', 'D4'] },
+                        { note: 'E4', dur: 0.55 },
+                        { note: 'D4', dur: 0.9 },
+
+                        { note: 'Bb4', dur: 0.35, chord: ['Bb3', 'D4'] },
+                        { note: 'Bb4', dur: 0.2 },
+                        { note: 'A4', dur: 0.55, chord: ['F3', 'C4'] },
+                        { note: 'F4', dur: 0.55 },
+                        { note: 'G4', dur: 0.55, chord: ['C3', 'G3'] },
+                        { note: 'F4', dur: 1.25, chord: ['F3', 'A3', 'C4'] }
+                    ];
+
+                    stopMusicBox();
+
+                    const playPhrase = () => {
+                        if (!state.isMusicPlaying) return;
+                        let t = Tone.now() + 0.05;
+                        melody.forEach((step) => {
+                            toneSynth.triggerAttackRelease(step.note, Math.max(0.25, step.dur * 0.9), t, 0.72);
+                            if (step.chord) {
+                                toneSynth.triggerAttackRelease(step.chord, 0.9, t, 0.22);
+                            }
+                            t += step.dur * 0.92;
+                        });
+                    };
+
+                    playPhrase();
+                    const totalPhraseMs = melody.reduce((acc, s) => acc + s.dur * 920, 0) + 900;
+                    toneLoopId = setInterval(playPhrase, totalPhraseMs);
+                } catch (err) {
+                    // Abaikan jika browser memblokir autoplay audio
+                }
+            }
+
+            async function playBackgroundMusic() {
+                const audioEl = document.getElementById('customBgAudio');
+                state.isMusicPlaying = true;
+                updateMusicButtonUI();
+
+                if (hasCustomAudioTrack() && audioEl) {
+                    stopMusicBox();
+                    try {
+                        audioEl.volume = state.volume ?? 0.7;
+                        await audioEl.play();
+                    } catch (err) {
+                        // Fallback ke kotak musik jika file gagal diputar
+                        await startMusicBoxMelody();
+                    }
+                } else {
+                    await startMusicBoxMelody();
+                }
+            }
+
+            function pauseBackgroundMusic() {
+                const audioEl = document.getElementById('customBgAudio');
+                state.isMusicPlaying = false;
+                updateMusicButtonUI();
+                stopMusicBox();
+                if (audioEl && !audioEl.paused) {
+                    audioEl.pause();
+                }
+            }
+
+            function initMusicAndStartScreen() {
+                const startScreen = document.getElementById('startScreen');
+                const startBtn = document.getElementById('startExperienceBtn');
+                const toggleBtn = document.getElementById('toggleMusicBtn');
+                const volSlider = document.getElementById('startVolumeSlider');
+                const volLabel = document.getElementById('startVolumeLabel');
+                const audioEl = document.getElementById('customBgAudio');
+                if (volSlider && volLabel) {
+                    const pct = Math.round((state.volume ?? 0.7) * 100);
+                    volSlider.value = String(pct);
+                    volLabel.textContent = pct + '%';
+                    volSlider.addEventListener('input', () => {
+                        const v = Math.min(1, Math.max(0, Number(volSlider.value) / 100));
+                        state.volume = v;
+                        volLabel.textContent = Math.round(v * 100) + '%';
+                        if (audioEl) audioEl.volume = v;
+                        if (toneSynth) toneSynth.volume.value = v === 0 ? -60 : -24 + v * 18;
+                    });
+                }
+
+                const startIntro = document.getElementById('startIntroPanel');
+                const startBloom = document.getElementById('startBloomPanel');
+                const bloomStage = document.getElementById('bloomStage');
+                const bloomCaption = document.getElementById('bloomCaption');
+                const skipBloomBtn = document.getElementById('skipBloomBtn');
+                let bloomTimers = [];
+                let startFinished = false;
+
+                function updateBloomCaption(text) {
+                    if (!bloomCaption) return;
+                    bloomCaption.classList.add('opacity-0');
+                    bloomTimers.push(setTimeout(() => {
+                        bloomCaption.textContent = text;
+                        bloomCaption.classList.remove('opacity-0');
+                    }, 240));
+                }
+
+                function finishStartScreen() {
+                    if (startFinished || !startScreen) return;
+                    startFinished = true;
+                    bloomTimers.forEach((id) => clearTimeout(id));
+                    bloomTimers = [];
+                    document.body.classList.remove('start-locked');
+                    startScreen.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+                    setTimeout(() => {
+                        startScreen.classList.add('hidden');
+                    }, 700);
+                }
+
+                if (skipBloomBtn) {
+                    skipBloomBtn.addEventListener('click', finishStartScreen);
+                }
+
+                if (startBtn && startScreen) {
+                    startBtn.addEventListener('click', async () => {
+                        startBtn.disabled = true;
+                        playBackgroundMusic();
+
+                        if (!startIntro || !startBloom || !bloomStage) {
+                            finishStartScreen();
+                            return;
+                        }
+
+                        startIntro.classList.add('opacity-0', 'scale-95');
+                        setTimeout(() => {
+                            startIntro.classList.add('hidden');
+                            startBloom.classList.remove('hidden');
+                            requestAnimationFrame(() => startBloom.classList.remove('opacity-0'));
+
+                            bloomStage.classList.remove('is-playing');
+                            void bloomStage.offsetWidth;
+                            bloomStage.classList.add('is-playing');
+
+                            updateBloomCaption('Sebuah benih kecil jatuh ke tanah, persis seperti awal kita baru kenal.');
+
+                            bloomTimers.push(setTimeout(() => {
+                                updateBloomCaption('Pelan-pelan disiram perhatian, tawa, dan doa baik setiap hari.');
+                            }, 3700));
+
+                            bloomTimers.push(setTimeout(() => {
+                                updateBloomCaption('Tumbuh pelan ke atas, belajar saling jaga seiring waktu berjalan.');
+                            }, 8900));
+
+                            bloomTimers.push(setTimeout(() => {
+                                updateBloomCaption('Sampai akhirnya mekar di usiamu yang ke-23. Terima kasih sudah ada, My Kuchu Puchu ♡');
+                            }, 14000));
+
+                            bloomTimers.push(setTimeout(finishStartScreen, 21500));
+                        }, 280);
+                    });
+                }
+
+                if (toggleBtn) {
+                    toggleBtn.addEventListener('click', async () => {
+                        if (state.isMusicPlaying) {
+                            pauseBackgroundMusic();
+                        } else {
+                            await playBackgroundMusic();
+                        }
+                    });
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               6. MODAL PENGATURAN PERSONALISASI & LAGU KUSTOM
+            ------------------------------------------------------------------ */
+            function initSettingsModal() {
+                const modal = document.getElementById('settingsModal');
+                const openBtn = document.getElementById('openSettingsBtn');
+                const closeBtn = document.getElementById('closeSettingsBtn');
+                const saveBtn = document.getElementById('saveSettingsBtn');
+                const chooseAudioBtn = document.getElementById('chooseAudioBtn');
+                const clearAudioBtn = document.getElementById('clearAudioBtn');
+                const audioFileInput = document.getElementById('audioFileInput');
+                const resetPhotosBtn = document.getElementById('resetPhotosBtn');
+                const customBgAudio = document.getElementById('customBgAudio');
+
+                if (!modal) return;
+
+                const openModal = () => {
+                    state.resetConfirmArmed = false;
+                    if (resetPhotosBtn) resetPhotosBtn.textContent = 'Hapus Semua Foto yang Diunggah';
+                    updateAudioSettingsUI();
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                };
+
+                const closeModal = () => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                };
+
+                if (openBtn) openBtn.addEventListener('click', openModal);
+                if (closeBtn) closeBtn.addEventListener('click', closeModal);
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', () => {
+                        const nameVal = (document.getElementById('inputPartnerName')?.value || '').trim();
+                        const ageVal = parseInt(document.getElementById('inputAge')?.value || '23', 10);
+                        const dateVal = (document.getElementById('inputBirthdayDate')?.value || '').trim();
+                        const giftVal = Boolean(document.getElementById('toggleGiftMode')?.checked);
+
+                        state.partnerName = nameVal || 'My Kuchu Puchu';
+                        state.age = Number.isFinite(ageVal) && ageVal > 0 ? ageVal : 23;
+                        state.birthdayDate = dateVal || 'Hari Istimewamu';
+                        state.giftMode = giftVal;
+
+                        applyTextPersonalization();
+                        saveMetaState();
+                        closeModal();
+                        showToast(state.giftMode ? 'Mode Hadiah aktif ✨' : 'Pengaturan cerita disimpan ♡');
+                    });
+                }
+
+                if (chooseAudioBtn && audioFileInput) {
+                    chooseAudioBtn.addEventListener('click', () => {
+                        audioFileInput.value = '';
+                        audioFileInput.click();
+                    });
+
+                    audioFileInput.addEventListener('change', async (e) => {
+                        const file = e.target.files && e.target.files[0];
+                        if (!file || !customBgAudio) return;
+                        try {
+                            await dbPut('audio:customTrack', file);
+                            if (customAudioObjectUrl) URL.revokeObjectURL(customAudioObjectUrl);
+                            customAudioObjectUrl = URL.createObjectURL(file);
+                            customBgAudio.src = customAudioObjectUrl;
+                            state.customAudioName = file.name;
+                            saveMetaState();
+                            updateAudioSettingsUI();
+                            if (state.isMusicPlaying) {
+                                await playBackgroundMusic();
+                            }
+                            showToast('Lagu latar berhasil dipasang ♪');
+                        } catch (err) {
+                            showToast('Gagal memuat file audio.');
+                        }
+                    });
+                }
+
+                if (clearAudioBtn && customBgAudio) {
+                    clearAudioBtn.addEventListener('click', async () => {
+                        await dbDelete('audio:customTrack');
+                        if (customAudioObjectUrl) {
+                            URL.revokeObjectURL(customAudioObjectUrl);
+                            customAudioObjectUrl = null;
+                        }
+                        customBgAudio.pause();
+                        customBgAudio.removeAttribute('src');
+                        customBgAudio.load();
+                        state.customAudioName = '';
+                        saveMetaState();
+                        updateAudioSettingsUI();
+                        if (state.isMusicPlaying) {
+                            await playBackgroundMusic();
+                        }
+                        showToast('Kembali ke Melodi Kotak Musik bawaan ♪');
+                    });
+                }
+
+                if (resetPhotosBtn) {
+                    resetPhotosBtn.addEventListener('click', async () => {
+                        if (!state.resetConfirmArmed) {
+                            state.resetConfirmArmed = true;
+                            resetPhotosBtn.textContent = 'Tap sekali lagi untuk konfirmasi hapus foto';
+                            return;
+                        }
+                        const keys = Object.keys(state.photos);
+                        for (const k of keys) {
+                            await dbDelete('photo:' + k);
+                        }
+                        state.photos = {};
+                        state.resetConfirmArmed = false;
+                        resetPhotosBtn.textContent = 'Hapus Semua Foto yang Diunggah';
+                        renderAllStaticPhotoSlots();
+                        renderWishCardDeck();
+                        showToast('Semua foto unggahan telah dikosongkan.');
+                    });
+                }
+            }
+
+            /* -----------------------------------------------------------------
+               7. ANIMASI SCROLLYTELLING, PROGRESS BAR, & KUE ULANG TAHUN + KONFETI
+            ------------------------------------------------------------------ */
+            function initScrollStory() {
+                const progressBar = document.getElementById('scrollProgressBar');
+                const revealEls = document.querySelectorAll('.story-reveal, .reveal-left, .reveal-right');
+
+                const updateProgress = () => {
+                    if (!progressBar) return;
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+                    progressBar.style.width = pct.toFixed(1) + '%';
+                };
+
+                window.addEventListener('scroll', updateProgress, { passive: true });
+                updateProgress();
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('is-visible');
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+                    revealEls.forEach((el) => observer.observe(el));
+                } else {
+                    revealEls.forEach((el) => el.classList.add('is-visible'));
+                }
+            }
+
+            function launchPastelConfetti() {
+                const canvas = document.getElementById('confettiCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                const w = window.innerWidth;
+                const h = window.innerHeight;
+                canvas.width = Math.floor(w * dpr);
+                canvas.height = Math.floor(h * dpr);
+                canvas.style.width = w + 'px';
+                canvas.style.height = h + 'px';
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const colors = ['#F49EC0', '#E873A2', '#FCE1EC', '#FDE68A', '#F9A8D4', '#FFFFFF', '#D15085'];
+                const pieces = Array.from({ length: 110 }, () => ({
+                    x: w * 0.5 + (Math.random() - 0.5) * 120,
+                    y: h * 0.55,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: -6 - Math.random() * 11,
+                    size: 5 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
+                    alpha: 1
+                }));
+
+                let frame = 0;
+                function step() {
+                    frame++;
+                    ctx.clearRect(0, 0, w, h);
+                    let alive = false;
+                    pieces.forEach((p) => {
+                        p.vy += 0.24;
+                        p.vx *= 0.99;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.rot += p.vRot;
+                        if (frame > 95) p.alpha = Math.max(0, p.alpha - 0.018);
+                        if (p.alpha > 0 && p.y < h + 30) {
+                            alive = true;
+                            ctx.save();
+                            ctx.globalAlpha = p.alpha;
+                            ctx.translate(p.x, p.y);
+                            ctx.rotate(p.rot);
+                            ctx.fillStyle = p.color;
+                            ctx.fillRect(-p.size * 0.5, -p.size * 0.3, p.size, p.size * 0.6);
+                            ctx.restore();
+                        }
+                    });
+                    if (alive) {
+                        requestAnimationFrame(step);
+                    } else {
+                        ctx.clearRect(0, 0, w, h);
+                    }
+                }
+                requestAnimationFrame(step);
+            }
+
+            function initCakeInteraction() {
+                const btn = document.getElementById('blowCandleBtn');
+                const cakeTrigger = document.getElementById('birthdayCakeTrigger');
+                const wishBox = document.getElementById('wishGrantedBox');
+                const promptText = document.getElementById('cakePromptText');
+
+                const handleBlow = () => {
+                    const flames = document.querySelectorAll('.candle-flame');
+                    if (!state.candleBlown) {
+                        state.candleBlown = true;
+                        flames.forEach((f) => f.classList.add('is-blown'));
+                        if (wishBox) wishBox.classList.remove('hidden');
+                        if (promptText) promptText.textContent = 'Lilin sudah ditiup! Semoga semua doa baikmu segera terwujud ♡';
+                        if (btn) btn.textContent = '✨ Nyalakan Lilin Lagi';
+                        launchPastelConfetti();
+                        showToast('Selamat ulang tahun ke-' + state.age + ', ' + state.partnerName + '! 🎉');
+                    } else {
+                        state.candleBlown = false;
+                        flames.forEach((f) => f.classList.remove('is-blown'));
+                        if (wishBox) wishBox.classList.add('hidden');
+                        if (promptText) promptText.innerHTML = `Pejamkan mata sebentar, panjatkan harapan terbaikmu untuk usia ke-<span class="font-semibold js-age">${state.age}</span>, lalu tekan tombol di bawah ya!`;
+                        if (btn) btn.textContent = '🕯️ Tiup Lilin & Buat Permohonan';
+                    }
+                };
+
+                if (btn) btn.addEventListener('click', handleBlow);
+                if (cakeTrigger) cakeTrigger.addEventListener('click', handleBlow);
+            }
+
+            /* -----------------------------------------------------------------
+               8. BUNGA & KELOPAK SAKURA JATUH DI LAYAR DEPAN (FOREGROUND CANVAS)
+            ------------------------------------------------------------------ */
+            function initAmbientPetals() {
+                const canvas = document.getElementById('ambientCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                if (!ctx) return;
+
+                let width = 0;
+                let height = 0;
+                let sakuraItems = [];
+
+                const petalPalettes = [
+                    { outer: '#FFD3E4', inner: '#FFF7FA', vein: 'rgba(232, 115, 162, 0.28)' },
+                    { outer: '#FBBED5', inner: '#FFF3F8', vein: 'rgba(209, 80, 133, 0.24)' },
+                    { outer: '#FFDFEB', inner: '#FFFFFF', vein: 'rgba(232, 115, 162, 0.22)' },
+                    { outer: '#F8B2CE', inner: '#FFF0F6', vein: 'rgba(209, 80, 133, 0.26)' }
+                ];
+
+                function createSakuraItem(spawnAtTop = false) {
+                    const isBlossom = Math.random() < 0.26; // 26% bunga sakura 5 kelopak, 74% kelopak melayang
+                    const palette = petalPalettes[Math.floor(Math.random() * petalPalettes.length)];
+                    return {
+                        isBlossom,
+                        palette,
+                        x: Math.random() * (width || window.innerWidth),
+                        y: spawnAtTop ? -25 - Math.random() * 60 : Math.random() * (height || window.innerHeight),
+                        size: isBlossom ? (6.5 + Math.random() * 5) : (6 + Math.random() * 6.5),
+                        vy: isBlossom ? (0.55 + Math.random() * 0.6) : (0.65 + Math.random() * 0.85),
+                        vx: -0.35 + Math.random() * 0.85,
+                        swayPhase: Math.random() * Math.PI * 2,
+                        swaySpeed: 0.014 + Math.random() * 0.016,
+                        swayAmp: 0.35 + Math.random() * 0.55,
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.028,
+                        flipPhase: Math.random() * Math.PI * 2,
+                        flipSpeed: 0.02 + Math.random() * 0.025,
+                        alpha: isBlossom ? (0.62 + Math.random() * 0.24) : (0.58 + Math.random() * 0.28)
+                    };
+                }
+
+                // Gambar 1 helai kelopak sakura dengan lekukan V lembut di ujungnya
+                function drawSakuraPetal(size, palette) {
+                    const grad = ctx.createRadialGradient(0, size * 0.35, size * 0.1, 0, -size * 0.2, size * 1.15);
+                    grad.addColorStop(0, palette.inner);
+                    grad.addColorStop(1, palette.outer);
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.moveTo(0, size * 0.72);
+                    ctx.bezierCurveTo(size * 0.82, size * 0.25, size * 0.88, -size * 0.58, size * 0.26, -size * 0.88);
+                    ctx.lineTo(0, -size * 0.58);
+                    ctx.lineTo(-size * 0.26, -size * 0.88);
+                    ctx.bezierCurveTo(-size * 0.88, -size * 0.58, -size * 0.82, size * 0.25, 0, size * 0.72);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.strokeStyle = palette.vein;
+                    ctx.lineWidth = 0.65;
+                    ctx.beginPath();
+                    ctx.moveTo(0, size * 0.55);
+                    ctx.lineTo(0, -size * 0.32);
+                    ctx.stroke();
+                }
+
+                // Gambar bunga sakura utuh 5 kelopak minimalis
+                function drawSakuraBlossom(size, palette) {
+                    for (let i = 0; i < 5; i++) {
+                        ctx.save();
+                        ctx.rotate((i * Math.PI * 2) / 5);
+                        ctx.translate(0, -size * 0.55);
+                        drawSakuraPetal(size * 0.58, palette);
+                        ctx.restore();
+                    }
+                    ctx.fillStyle = '#E873A2';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, size * 0.17, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#FDE68A';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, size * 0.08, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                function resizeCanvas() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    width = window.innerWidth;
+                    height = window.innerHeight;
+                    canvas.width = Math.floor(width * dpr);
+                    canvas.height = Math.floor(height * dpr);
+                    canvas.style.width = width + 'px';
+                    canvas.style.height = height + 'px';
+                    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    const targetCount = width < 640 ? 18 : 30;
+                    if (sakuraItems.length !== targetCount) {
+                        sakuraItems = Array.from({ length: targetCount }, () => createSakuraItem(false));
+                    }
+                }
+
+                function drawLoop() {
+                    ctx.clearRect(0, 0, width, height);
+
+                    sakuraItems.forEach((p, idx) => {
+                        p.swayPhase += p.swaySpeed;
+                        p.flipPhase += p.flipSpeed;
+                        p.x += p.vx + Math.sin(p.swayPhase) * p.swayAmp;
+                        p.y += p.vy;
+                        p.rot += p.vRot;
+
+                        if (p.y > height + 35) {
+                            sakuraItems[idx] = createSakuraItem(true);
+                            return;
+                        }
+                        if (p.x > width + 35) p.x = -30;
+                        if (p.x < -35) p.x = width + 30;
+
+                        ctx.save();
+                        ctx.globalAlpha = p.alpha;
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+
+                        ctx.shadowColor = 'rgba(209, 80, 133, 0.16)';
+                        ctx.shadowBlur = 4;
+                        ctx.shadowOffsetY = 2;
+
+                        if (p.isBlossom) {
+                            const gentleTilt = 0.82 + 0.18 * Math.cos(p.flipPhase);
+                            ctx.scale(1, gentleTilt);
+                            drawSakuraBlossom(p.size, p.palette);
+                        } else {
+                            const flutter = 0.45 + 0.55 * Math.abs(Math.cos(p.flipPhase));
+                            ctx.scale(1, flutter);
+                            drawSakuraPetal(p.size, p.palette);
+                        }
+                        ctx.restore();
+                    });
+
+                    requestAnimationFrame(drawLoop);
+                }
+
+                window.addEventListener('resize', resizeCanvas);
+                resizeCanvas();
+                requestAnimationFrame(drawLoop);
+            }
+
+            /* -----------------------------------------------------------------
+               8B. ORNAMEN BUNGA SAKURA MINIMALIS DI LATAR BELAKANG SETIAP KARTU
+            ------------------------------------------------------------------ */
+            function decorateFloralCards() {
+                const topRightBranchSvg = `
+                    <svg class="absolute -top-3 -right-3 w-36 h-36 sm:w-44 sm:h-44 opacity-[0.26]" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M196 16C156 32 126 56 96 96" stroke="#E873A2" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.55"/>
+                        <path d="M152 44C138 30 120 22 96 20" stroke="#E873A2" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.45"/>
+                        <path d="M132 58C144 74 148 92 146 112" stroke="#E873A2" stroke-width="1.1" stroke-linecap="round" stroke-opacity="0.4"/>
+                        <g transform="translate(100 92)">
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" fill="#F9C6DA"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" fill="#FCE1EC" transform="rotate(72)"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" fill="#F9C6DA" transform="rotate(144)"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" fill="#FCE1EC" transform="rotate(216)"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" fill="#F9C6DA" transform="rotate(288)"/>
+                            <circle cx="0" cy="0" r="3" fill="#E873A2" fill-opacity="0.72"/>
+                        </g>
+                        <g transform="translate(154 44) scale(0.8)">
+                            <path d="M0 -17C6.5 -17 10.5 -8.5 0 -2C-10.5 -8.5 -6.5 -17 0 -17Z" fill="#F49EC0" fill-opacity="0.65"/>
+                            <path d="M0 -17C6.5 -17 10.5 -8.5 0 -2C-10.5 -8.5 -6.5 -17 0 -17Z" fill="#FCE1EC" transform="rotate(72)"/>
+                            <path d="M0 -17C6.5 -17 10.5 -8.5 0 -2C-10.5 -8.5 -6.5 -17 0 -17Z" fill="#F49EC0" fill-opacity="0.65" transform="rotate(144)"/>
+                            <path d="M0 -17C6.5 -17 10.5 -8.5 0 -2C-10.5 -8.5 -6.5 -17 0 -17Z" fill="#FCE1EC" transform="rotate(216)"/>
+                            <path d="M0 -17C6.5 -17 10.5 -8.5 0 -2C-10.5 -8.5 -6.5 -17 0 -17Z" fill="#F49EC0" fill-opacity="0.65" transform="rotate(288)"/>
+                            <circle cx="0" cy="0" r="2.8" fill="#D15085" fill-opacity="0.7"/>
+                        </g>
+                        <g transform="translate(145 104) scale(0.6)">
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" stroke="#E873A2" stroke-width="1.4" fill="#FCE1EC"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" stroke="#E873A2" stroke-width="1.4" fill="#FCE1EC" transform="rotate(72)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" stroke="#E873A2" stroke-width="1.4" fill="#FCE1EC" transform="rotate(144)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" stroke="#E873A2" stroke-width="1.4" fill="#FCE1EC" transform="rotate(216)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" stroke="#E873A2" stroke-width="1.4" fill="#FCE1EC" transform="rotate(288)"/>
+                            <circle cx="0" cy="0" r="2.6" fill="#E873A2"/>
+                        </g>
+                        <path d="M68 62C74 58 80 62 78 68C74 70 69 68 68 62Z" fill="#F49EC0" fill-opacity="0.55"/>
+                    </svg>
+                `;
+
+                const bottomLeftBlossomSvg = `
+                    <svg class="absolute -bottom-4 -left-4 w-28 h-28 sm:w-32 sm:h-32 opacity-[0.22]" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M6 132C32 114 54 94 74 68" stroke="#E873A2" stroke-width="1.3" stroke-linecap="round" stroke-opacity="0.5"/>
+                        <g transform="translate(56 84) scale(0.95)">
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" stroke="#E873A2" stroke-width="1.1" fill="#FCE1EC" fill-opacity="0.75"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" stroke="#E873A2" stroke-width="1.1" fill="#FCE1EC" fill-opacity="0.75" transform="rotate(72)"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" stroke="#E873A2" stroke-width="1.1" fill="#FCE1EC" fill-opacity="0.75" transform="rotate(144)"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" stroke="#E873A2" stroke-width="1.1" fill="#FCE1EC" fill-opacity="0.75" transform="rotate(216)"/>
+                            <path d="M0 -18C7 -18 11 -9 0 -2C-11 -9 -7 -18 0 -18Z" stroke="#E873A2" stroke-width="1.1" fill="#FCE1EC" fill-opacity="0.75" transform="rotate(288)"/>
+                            <circle cx="0" cy="0" r="2.8" fill="#E873A2" fill-opacity="0.7"/>
+                        </g>
+                        <circle cx="88" cy="108" r="2.5" fill="#F49EC0" fill-opacity="0.6"/>
+                        <circle cx="32" cy="54" r="2" fill="#F49EC0" fill-opacity="0.5"/>
+                    </svg>
+                `;
+
+                const quoteMinimalFloralSvg = `
+                    <svg class="absolute -bottom-3 -right-2 w-24 h-24 opacity-[0.26]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M114 108C88 94 68 78 52 56" stroke="#E873A2" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.5"/>
+                        <g transform="translate(58 62) scale(0.8)">
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#FCE1EC" transform="rotate(72)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(144)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#FCE1EC" transform="rotate(216)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(288)"/>
+                            <circle cx="0" cy="0" r="2.5" fill="#E873A2" fill-opacity="0.7"/>
+                        </g>
+                        <path d="M84 96C90 92 95 96 93 102C89 104 85 101 84 96Z" fill="#F49EC0" fill-opacity="0.55"/>
+                    </svg>
+                `;
+
+                const polaroidCornerFlowerSvg = `
+                    <svg class="absolute -bottom-2 -right-2 w-16 h-16 opacity-[0.24]" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g transform="translate(54 56) scale(0.75)">
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#FCE1EC" transform="rotate(72)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(144)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#FCE1EC" transform="rotate(216)"/>
+                            <path d="M0 -16C6 -16 10 -8 0 -2C-10 -8 -6 -16 0 -16Z" fill="#F9C6DA" transform="rotate(288)"/>
+                            <circle cx="0" cy="0" r="2.4" fill="#E873A2" fill-opacity="0.75"/>
+                        </g>
+                    </svg>
+                `;
+
+                function attachOrnament(el, htmlMarkup) {
+                    if (!el || el.querySelector(':scope > .floral-bg-ornament')) return;
+                    const wrap = document.createElement('div');
+                    wrap.className = 'floral-bg-ornament';
+                    wrap.setAttribute('aria-hidden', 'true');
+                    wrap.innerHTML = htmlMarkup;
+                    el.insertBefore(wrap, el.firstChild);
+                }
+
+                document.querySelectorAll('.floral-card:not(.wish-card), .floral-letter').forEach((el) => {
+                    attachOrnament(el, topRightBranchSvg + bottomLeftBlossomSvg);
+                });
+
+                document.querySelectorAll('.floral-quote').forEach((el) => {
+                    attachOrnament(el, quoteMinimalFloralSvg);
+                });
+
+                document.querySelectorAll('.floral-polaroid').forEach((el) => {
+                    attachOrnament(el, polaroidCornerFlowerSvg);
+                });
+            }
+
+            /* -----------------------------------------------------------------
+               9. MUAT DATA TERSIMPAN & INISIALISASI HALAMAN
+            ------------------------------------------------------------------ */
+            async function loadState() {
+                try {
+                    const savedRaw = localStorage.getItem(STORAGE_KEY);
+                    if (savedRaw) {
+                        const parsed = JSON.parse(savedRaw);
+                        if (parsed.partnerName) state.partnerName = parsed.partnerName;
+                        if (parsed.age) state.age = parsed.age;
+                        if (parsed.birthdayDate) state.birthdayDate = parsed.birthdayDate;
+                        state.giftMode = true;
+                        state.customAudioName = parsed.customAudioName || '';
+                    }
+                } catch (err) {
+                    // Gunakan nilai bawaan jika localStorage gagal dibaca
+                }
+
+                applyTextPersonalization();
+
+                try {
+                    const mediaItems = await dbGetAll();
+                    Object.keys(mediaItems).forEach((key) => {
+                        if (key.startsWith('photo:')) {
+                            state.photos[key.replace('photo:', '')] = mediaItems[key];
+                        } else if (key === 'audio:customTrack' && mediaItems[key] instanceof Blob) {
+                            const customBgAudio = document.getElementById('customBgAudio');
+                            if (customBgAudio) {
+                                customAudioObjectUrl = URL.createObjectURL(mediaItems[key]);
+                                customBgAudio.src = customAudioObjectUrl;
+                            }
+                        }
+                    });
+                } catch (err) {
+                    // Abaikan jika IndexedDB belum siap
+                }
+
+                updateAudioSettingsUI();
+                renderAllStaticPhotoSlots();
+                renderWishCardDeck();
+            }
+
+            function bootApp() {
+                decorateFloralCards();
+                initPhotoUploader();
+                initSwipeableWishCards();
+                initSettingsModal();
+                initScrollStory();
+                initMusicAndStartScreen();
+                initCakeInteraction();
+                initAmbientPetals();
+                loadState();
+            }
+
+            window.addEventListener('load', bootApp);
+        })();
+    </script>
+</body>
+</html>
